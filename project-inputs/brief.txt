@@ -1,0 +1,44 @@
+# MA Enterprises - Confirmed Project Scope & Brief (2026)
+
+## 1. Confirmed Scope
+- Core Services: Plumbing and Electrical ONLY.
+- Remove all unrelated services (civil construction, false ceiling, painting, interior design, etc.).
+- Website text will only advertise plumbing and electrical.
+
+## 2. Brand Colors (Extracted from Logo)
+- Deep Navy: #0B1F5C (Headings, dark sections, footer)
+- Bright Blue: #1E9BF0 (Buttons, primary accents, active states)
+- Charcoal / Dark Slate: #2B2B2B (Body text, logo 'A' tone)
+- White: #FFFFFF (Clean backgrounds)
+- Subtle Amber accent: Allowed only on electrical indicators/tags if approved.
+
+## 3. Logo Usage
+- Header (white background): Wide logo (`ma_enterprises_social_profile_exact_logo.png` / `logo-banner-wide.jpg`)
+- Dark Footer: White-text navy version (`MA_Enterprises_Plumbing_Logo_1_.png` / `logo-footer-hd.png`)
+- Social Media / Profile / Icon: Round water-splash logo
+
+## 4. Service Areas
+- Noida
+- Greater Noida
+- Ghaziabad
+- Delhi NCR
+
+## 5. Visit & Inspection Charges (8 Distinct Charges)
+1. Standard Plumbing Inspection / Visit: ₹300
+2. Standard Electrical Inspection / Visit: ₹300
+3. Diagnostic & In-Depth Problem Investigation: ₹500
+4. Emergency Breakdown Visit: ₹3,000 (Note: Paid emergency visit type. Do NOT write '24/7' or 'arrive in 30 minutes')
+5. After-Hours / Holiday Visit: ₹1,000
+6. Outstation Visit: From ₹5,000
+7. Detailed Residential Measurement & Estimate: ₹500
+8. Commercial / Industrial Project Survey: ₹1,500
+
+## 6. Rate Card (77 Services from 2026 Price Lists)
+- 48 Plumbing Services (Bathroom fitting, toilet fitting, kitchen plumbing, CPVC supply lines, PVC drainage, full flat packages)
+- 29 Electrical Services (Point & appliance installation, modular switches & DB, lighting & special installation, wiring & cabling, earthing & testing)
+- All starting prices are customer-facing starting rates, excluding materials unless specified.
+
+## 7. Contact Details
+- Primary Phone: 8800984286 / 8860267063
+- WhatsApp: 918800984286
+- Location: Begampur, Greater Noida / Ghaziabad (Masuri), NCR

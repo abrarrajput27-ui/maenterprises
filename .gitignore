@@ -1,0 +1,7 @@
+# Local Netlify folder
+.netlify
+
+node_modules/
+app-next/node_modules/
+app-next/.next/
+app-next/*.tsbuildinfo
