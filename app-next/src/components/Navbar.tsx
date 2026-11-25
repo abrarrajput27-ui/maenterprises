@@ -2,169 +2,149 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { companyConfig } from '../data/companyConfig';
-import { servicesData } from '../data/servicesData';
 import { locationsData } from '../data/locationsData';
+import BrandLogo from './BrandLogo';
 import {
   Phone,
   MessageCircle,
   Menu,
   X,
   ChevronDown,
-  ShieldAlert,
-  Building,
-  Layers,
+  Wrench,
+  Zap,
   MapPin,
-  Clock
+  Clock,
+  ShieldCheck,
+  FileText,
+  Award
 } from 'lucide-react';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [locationsDropdownOpen, setLocationsDropdownOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#071c36]/95 backdrop-blur-md border-b border-slate-800 text-white shadow-xl">
-      {/* Top Emergency & Info Banner */}
-      <div className="bg-gradient-to-r from-blue-950 via-[#0a2540] to-blue-950 text-xs py-1.5 px-4 border-b border-blue-900/40">
+    <header className="sticky top-0 z-50 bg-[#0B1F5C]/95 backdrop-blur-md border-b border-blue-900/60 text-white shadow-xl">
+      {/* Top Notification & Service Area Banner */}
+      <div className="bg-[#07153D] text-xs py-1.5 px-4 border-b border-blue-900/40">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-slate-300">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
-              <ShieldAlert className="w-3.5 h-3.5" />
-              <span>24/7 Emergency MEP Helpline</span>
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Emergency Visits Available (Paid Service)</span>
             </span>
-            <span className="hidden sm:inline-block text-slate-500">|</span>
+            <span className="hidden sm:inline-block text-slate-600">|</span>
             <span className="hidden sm:flex items-center gap-1 text-slate-300">
-              <Clock className="w-3 h-3 text-slate-400" />
-              <span>Mon–Sun: 8:00 AM – 8:00 PM</span>
+              <Clock className="w-3 h-3 text-sky-400" />
+              <span>{companyConfig.hours.operating}</span>
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden md:inline-flex items-center gap-1 text-sky-400">
-              <MapPin className="w-3 h-3" />
-              <span>Noida • Greater Noida • Ghaziabad • Delhi</span>
+            <span className="hidden md:inline-flex items-center gap-1 text-sky-300">
+              <MapPin className="w-3 h-3 text-sky-400" />
+              <span>Serving Noida, Gr. Noida, Ghaziabad (Masuri) &amp; Delhi NCR</span>
             </span>
+            <span className="hidden md:inline-block text-slate-600">|</span>
             <a
-              href={companyConfig.whatsapp.url}
+              href="https://wa.me/918800984286"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-semibold hover:bg-emerald-500/30 transition-colors"
+              className="inline-flex items-center gap-1 font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
             >
               <MessageCircle className="w-3 h-3" />
-              <span>WhatsApp Us</span>
+              <span>WhatsApp Us: 8800984286</span>
             </a>
           </div>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
-      <nav className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-        {/* Brand Logo & Wordmark */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-black text-slate-950 text-xl tracking-tighter shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
-            MA
-          </div>
-          <div>
-            <div className="font-extrabold text-lg tracking-tight text-white flex items-center gap-1.5">
-              <span>MA Enterprises</span>
-              <span className="text-[10px] uppercase font-bold tracking-widest px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">
-                3D Platform
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 -mt-0.5">
-              Construction • Renovation • MEP Solutions
-            </p>
+      <nav className="max-w-7xl mx-auto px-4 py-2 sm:py-2.5 flex items-center justify-between gap-4">
+        {/* Brand Logo - Custom Designed Vector Brandmark */}
+        <Link href="/" className="flex items-center group shrink-0 py-0.5" aria-label="M A ENTERPRISES Home">
+          <div className="relative h-11 sm:h-12 md:h-13 lg:h-14 xl:h-15 w-auto flex items-center group-hover:scale-[1.02] transition-transform duration-300">
+            <BrandLogo className="h-10 sm:h-11 md:h-12 lg:h-13 xl:h-14 w-auto" />
           </div>
         </Link>
 
         {/* Desktop Menu Links */}
-        <div className="hidden lg:flex items-center gap-5 text-sm font-medium">
+        <div className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-sm font-semibold">
           <Link
             href="/"
-            className="text-slate-300 hover:text-white transition-colors"
+            className="text-slate-200 hover:text-white transition-colors"
           >
             Home
           </Link>
 
           <Link
-            href="/about"
-            className="text-slate-300 hover:text-white transition-colors"
+            href="/plumbing"
+            className="flex items-center gap-1.5 text-slate-200 hover:text-[#1E9BF0] transition-colors"
           >
-            About
+            <Wrench className="w-4 h-4 text-sky-400" />
+            <span>Plumbing (48 Items)</span>
           </Link>
 
-          {/* Services Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setServicesDropdownOpen(true)}
-            onMouseLeave={() => setServicesDropdownOpen(false)}
+          <Link
+            href="/electrical"
+            className="flex items-center gap-1.5 text-slate-200 hover:text-amber-400 transition-colors"
           >
-            <button
-              onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-              className="flex items-center gap-1 text-slate-300 hover:text-white transition-colors py-2"
-              aria-expanded={servicesDropdownOpen}
-            >
-              <Building className="w-4 h-4 text-sky-400" />
-              <span>Services (15)</span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" />
-            </button>
+            <Zap className="w-4 h-4 text-amber-400" />
+            <span>Electrical (29 Items)</span>
+          </Link>
 
-            {servicesDropdownOpen && (
-              <div className="absolute top-full left-0 w-80 bg-[#071c36] border border-slate-700/80 rounded-xl shadow-2xl p-3 grid grid-cols-1 gap-1 z-50">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 py-1 border-b border-slate-800 mb-1 flex items-center justify-between">
-                  <span>Approved Verticals</span>
-                  <span className="text-sky-400">15 Categories</span>
-                </div>
-                <div className="max-h-[380px] overflow-y-auto pr-1 space-y-1">
-                  {servicesData.map((svc) => (
-                    <Link
-                      key={svc.id}
-                      href={`/services/${svc.slug}`}
-                      onClick={() => setServicesDropdownOpen(false)}
-                      className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-sky-500/10 transition-colors"
-                    >
-                      <span className="truncate">{svc.title}</span>
-                      <span className="text-[10px] text-slate-400 shrink-0 ml-2">
-                        {svc.id === 'plumbing' ? '16 Sub-rates' : 'BOQ'}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Delhi NCR Locations Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setLocationsDropdownOpen(true)}
-            onMouseLeave={() => setLocationsDropdownOpen(false)}
+          <Link
+            href="/#contractor-showcase"
+            className="flex items-center gap-1.5 text-slate-200 hover:text-amber-400 transition-colors"
           >
+            <Award className="w-4 h-4 text-amber-400" />
+            <span>Contractor Rates</span>
+          </Link>
+
+          <Link
+            href="/#rate-card"
+            className="flex items-center gap-1.5 text-slate-200 hover:text-sky-300 transition-colors"
+          >
+            <FileText className="w-4 h-4 text-sky-400" />
+            <span>2026 Price List</span>
+          </Link>
+
+          <Link
+            href="/#visit-charges"
+            className="text-slate-200 hover:text-white transition-colors"
+          >
+            Visit Charges
+          </Link>
+
+          {/* Locations Dropdown */}
+          <div className="relative">
             <button
               onClick={() => setLocationsDropdownOpen(!locationsDropdownOpen)}
-              className="flex items-center gap-1 text-slate-300 hover:text-white transition-colors py-2"
-              aria-expanded={locationsDropdownOpen}
+              onMouseEnter={() => setLocationsDropdownOpen(true)}
+              className="flex items-center gap-1 text-slate-200 hover:text-white transition-colors py-1 cursor-pointer"
             >
-              <MapPin className="w-4 h-4 text-emerald-400" />
-              <span>NCR Locations</span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+              <span>Areas</span>
+              <ChevronDown className="w-4 h-4" />
             </button>
 
             {locationsDropdownOpen && (
-              <div className="absolute top-full left-0 w-64 bg-[#071c36] border border-slate-700/80 rounded-xl shadow-2xl p-2.5 space-y-1 z-50">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 py-1 border-b border-slate-800 mb-1">
-                  Delhi NCR Service Hubs
-                </div>
+              <div
+                onMouseLeave={() => setLocationsDropdownOpen(false)}
+                className="absolute top-full left-0 mt-2 w-56 rounded-xl bg-[#07153D] border border-blue-900/60 p-2 shadow-2xl z-50"
+              >
                 {locationsData.map((loc) => (
                   <Link
                     key={loc.slug}
                     href={`/locations/${loc.slug}`}
                     onClick={() => setLocationsDropdownOpen(false)}
-                    className="flex items-center justify-between px-2.5 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-emerald-500/10 transition-colors"
+                    className="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-slate-300 hover:bg-[#0B1F5C] hover:text-white transition-colors"
                   >
-                    <span className="font-medium">{loc.city}</span>
-                    <span className="text-[10px] text-slate-400">{loc.region}</span>
+                    <span>{loc.city}</span>
+                    <span className="text-[10px] text-sky-400">
+                      {loc.region}
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -173,53 +153,52 @@ export default function Navbar() {
 
           <Link
             href="/gallery"
-            className="text-slate-300 hover:text-white transition-colors"
+            className="text-slate-200 hover:text-white transition-colors"
           >
-            Gallery
+            Showcase
           </Link>
 
           <Link
-            href="/services/plumbing-services"
-            className="flex items-center gap-1 text-sky-400 hover:text-sky-300 transition-colors"
+            href="/about"
+            className="text-slate-200 hover:text-white transition-colors"
           >
-            <Layers className="w-4 h-4" />
-            <span>16 Plumbing Rates</span>
+            About
           </Link>
 
           <Link
             href="/contact"
-            className="text-slate-300 hover:text-white transition-colors"
+            className="text-slate-200 hover:text-white transition-colors"
           >
             Contact
           </Link>
         </div>
 
-        {/* Right CTA Group */}
-        <div className="hidden sm:flex items-center gap-3">
+        {/* Call & WhatsApp Action Buttons */}
+        <div className="hidden sm:flex items-center gap-3 shrink-0">
           <a
-            href={companyConfig.phone.callingUri}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-xs font-semibold hover:bg-slate-800 hover:text-white transition-colors"
+            href="tel:8800984286"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-all hover:scale-105"
           >
             <Phone className="w-3.5 h-3.5 text-sky-400" />
-            <span>{companyConfig.phone.display}</span>
+            <span>8800984286</span>
           </a>
 
           <a
-            href={companyConfig.whatsapp.url}
+            href="https://wa.me/918800984286"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold hover:from-emerald-500 hover:to-teal-500 shadow-md shadow-emerald-900/30 transition-all hover:scale-[1.02]"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1E9BF0] hover:bg-[#1880c7] text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all hover:scale-105"
           >
             <MessageCircle className="w-3.5 h-3.5" />
-            <span>Get 3D Quotation</span>
+            <span>WhatsApp</span>
           </a>
         </div>
 
         {/* Mobile Hamburger Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-lg bg-slate-800/80 text-slate-300 hover:text-white focus:outline-none"
-          aria-label="Toggle navigation menu"
+          className="lg:hidden p-2 rounded-lg bg-blue-900/50 text-slate-200 hover:text-white focus:outline-none"
+          aria-label="Toggle Navigation Menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -227,102 +206,102 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#071c36] border-b border-slate-800 px-4 pt-3 pb-6 space-y-4 max-h-[85vh] overflow-y-auto">
-          <div className="space-y-2">
+        <div className="lg:hidden bg-[#07153D] border-b border-blue-900/80 px-4 py-6 space-y-4">
+          <div className="space-y-1">
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800"
+              className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-[#0B1F5C] hover:text-white"
             >
               Home
             </Link>
 
             <Link
-              href="/about"
+              href="/plumbing"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-sky-300 hover:bg-[#0B1F5C]"
             >
-              About Company
+              <Wrench className="w-4 h-4 text-sky-400" />
+              <span>Plumbing Services (48 Items)</span>
+            </Link>
+
+            <Link
+              href="/electrical"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-amber-300 hover:bg-[#0B1F5C]"
+            >
+              <Zap className="w-4 h-4 text-amber-400" />
+              <span>Electrical Services (29 Items)</span>
+            </Link>
+
+            <Link
+              href="/#contractor-showcase"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-amber-300 hover:bg-[#0B1F5C]"
+            >
+              <Award className="w-4 h-4 text-amber-400" />
+              <span>Civil &amp; Contractor Rates</span>
+            </Link>
+
+            <Link
+              href="/#rate-card"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-[#0B1F5C]"
+            >
+              <FileText className="w-4 h-4 text-sky-400" />
+              <span>2026 Customer Price List</span>
+            </Link>
+
+            <Link
+              href="/#visit-charges"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-[#0B1F5C]"
+            >
+              Visit &amp; Inspection Charges (8 Types)
             </Link>
 
             <Link
               href="/gallery"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800"
+              className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-[#0B1F5C]"
             >
-              Architectural Gallery
+              Work Showcase &amp; Standards
             </Link>
 
             <Link
-              href="/services/plumbing-services"
+              href="/about"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-semibold text-sky-400 hover:bg-slate-800"
+              className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-[#0B1F5C]"
             >
-              16 Master Plumbing Rates
+              About Us
             </Link>
 
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800"
+              className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-[#0B1F5C]"
             >
-              Contact &amp; Book Survey
+              Contact
             </Link>
-
-            <div className="pt-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-3 pb-1">
-                All 15 Service Verticals
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
-                {servicesData.map((svc) => (
-                  <Link
-                    key={svc.id}
-                    href={`/services/${svc.slug}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-1.5 rounded-lg text-xs text-slate-300 hover:bg-slate-800 hover:text-white"
-                  >
-                    {svc.title}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 px-3 pb-1">
-                Delhi NCR Service Hubs
-              </p>
-              <div className="grid grid-cols-2 gap-1">
-                {locationsData.map((loc) => (
-                  <Link
-                    key={loc.slug}
-                    href={`/locations/${loc.slug}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-1.5 rounded-lg text-xs text-slate-300 hover:bg-slate-800 hover:text-white"
-                  >
-                    {loc.city}
-                  </Link>
-                ))}
-              </div>
-            </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-800 flex flex-col gap-2.5">
+          <div className="pt-4 border-t border-blue-900/60 flex flex-col gap-2.5">
             <a
-              href={companyConfig.phone.callingUri}
-              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-slate-800 text-slate-200 text-sm font-semibold"
+              href="tel:8800984286"
+              className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/10 text-white font-bold text-sm"
             >
               <Phone className="w-4 h-4 text-sky-400" />
-              <span>Call: {companyConfig.phone.display}</span>
+              <span>Call: 8800984286</span>
             </a>
 
             <a
-              href={companyConfig.whatsapp.url}
+              href="https://wa.me/918800984286"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-bold shadow-md"
+              className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#1E9BF0] text-white font-bold text-sm"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Direct WhatsApp Consultation</span>
+              <span>WhatsApp: 8800984286</span>
             </a>
           </div>
         </div>

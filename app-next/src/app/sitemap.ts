@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next';
 import { servicesData } from '../data/servicesData';
 import { locationsData } from '../data/locationsData';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://maenterprises.in';
   const currentDate = new Date('2026-11-21');

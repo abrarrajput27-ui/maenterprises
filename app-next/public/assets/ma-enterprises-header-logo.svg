@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 70" width="100%" height="100%" style="overflow: visible;">
+  <defs>
+    <!-- Cyan to Royal Blue Gradient -->
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#00A6FE" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Amber Gold Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <!-- Crimson Red Gradient (From official flyer) -->
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D4D" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+
+    <!-- Deep Badge Gradient -->
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F2864" />
+      <stop offset="100%" stop-color="#07153D" />
+    </linearGradient>
+
+    <!-- Soft Glow Filter -->
+    <filter id="logoGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#00A6FE" flood-opacity="0.45" />
+    </filter>
+
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="3" flood-color="#F59E0B" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- 1. HERO BRAND EMBLEM (House Roof + Plumbing Tap + Water Droplet + Civil Beam) -->
+  <g transform="translate(6, 6)" filter="url(#logoGlow)">
+    <!-- Rounded Shield Container -->
+    <rect x="0" y="0" width="58" height="58" rx="15" fill="url(#badgeGrad)" stroke="url(#cyanGrad)" stroke-width="2" />
+    
+    <!-- Outer House Roof (Civil / Architecture) -->
+    <path d="M10 29 L29 11 L48 29" fill="none" stroke="url(#cyanGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- Inner Golden Roof Beam -->
+    <path d="M16 26 L29 14.5 L42 26" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- Horizontal Structural Girder -->
+    <path d="M12 29 H46" stroke="#0B1F5C" stroke-width="1.5" />
+
+    <!-- Plumbing Valve & Tap -->
+    <path d="M29 22 V34" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M22 23 H36" stroke="url(#cyanGrad)" stroke-width="2.8" stroke-linecap="round" />
+    <rect x="23" y="32" width="12" height="7.5" rx="2" fill="#FFFFFF" />
+    
+    <!-- Water Droplet (Vibrant Cyan) -->
+    <path d="M29 42.5 C26 46.5 24 49 24 51.5 C24 54.5 26.2 56.5 29 56.5 C31.8 56.5 34 54.5 34 51.5 C34 49 32 46.5 29 42.5 Z" fill="url(#cyanGrad)" />
+    
+    <!-- Electrical Zap / Spark Icon (Small Gold Accent on top right) -->
+    <path d="M43 8 L46 14 H43 L45 19 L40 13 H43 Z" fill="url(#goldGrad)" filter="url(#goldGlow)" />
+  </g>
+
+  <!-- 2. BRAND TYPOGRAPHY -->
+  <g transform="translate(76, 0)">
+    <!-- DESIGNED 'M' - Extra Bold, Modern Architectural Cut -->
+    <text x="0" y="42" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="40" font-weight="900" fill="url(#cyanGrad)" letter-spacing="0">M</text>
+    
+    <!-- ARTISTIC CONNECTOR - Golden Diamond / Star -->
+    <g transform="translate(42, 28)" filter="url(#goldGlow)">
+      <polygon points="0,-4 3,0 0,4 -3,0" fill="url(#goldGrad)" transform="translate(4, 0)" />
+      <circle cx="4" cy="0" r="1.5" fill="#FFFFFF" />
+    </g>
+
+    <!-- DESIGNED 'A' - Crisp Pure White with Architectural Apex -->
+    <text x="56" y="42" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="40" font-weight="900" fill="#FFFFFF" letter-spacing="0">A</text>
+
+    <!-- 'ENTERPRISES' - Bold Uppercase in Solid White with Crisp Tracking -->
+    <text x="100" y="42" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" letter-spacing="3.8">ENTERPRISES</text>
+
+    <!-- 3. SUBTITLE CAPSULE BADGE -->
+    <g transform="translate(0, 48.5)">
+      <!-- Pill Container -->
+      <rect x="0" y="0" width="395" height="18.5" rx="9" fill="#07153D" stroke="#1E9BF0" stroke-width="1.2" />
+      
+      <!-- Dept Icon Indicator -->
+      <circle cx="10" cy="9.25" r="3" fill="url(#cyanGrad)" />
+      
+      <!-- Subtitle Text -->
+      <text x="18" y="12.5" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#38BDF8" letter-spacing="1.2">PLUMBING &amp; ELECTRICAL CONTRACTOR</text>
+      
+      <circle cx="282" cy="9.25" r="2" fill="url(#goldGrad)" />
+      
+      <text x="290" y="12.5" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="url(#goldGrad)" letter-spacing="1">CIVIL MEP</text>
+    </g>
+  </g>
+</svg>

@@ -1,8 +1,8 @@
 export type ServiceCategoryId =
+  | 'plumbing'
+  | 'electrical'
   | 'tile-installation'
   | 'painting'
-  | 'electrical'
-  | 'plumbing'
   | 'interior-design'
   | 'home-decor'
   | 'false-ceiling'
@@ -55,4 +55,27 @@ export interface ServiceItem {
   subServices?: PlumbingSubService[];
   workIncluded: string[];
   faqs: { question: string; answer: string }[];
+}
+
+export interface SingleRateItem {
+  id: string;
+  name: string;
+  category: string;
+  serviceType: 'plumbing' | 'electrical';
+  startingPrice: number;
+  priceFormatted: string;
+  unit: string;
+  description?: string;
+  notes?: string;
+  image?: string;
+}
+
+export interface VisitChargeItem {
+  id: string;
+  title: string;
+  price: string;
+  description: string;
+  badge?: string;
+  notes?: string;
+  image?: string;
 }

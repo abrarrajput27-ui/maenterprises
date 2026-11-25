@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { locationsData } from '../../../data/locationsData';
 import { servicesData } from '../../../data/servicesData';
 import { companyConfig } from '../../../data/companyConfig';
+import { getWhatsAppEnquiryUrl } from '../../../lib/whatsapp';
 import Breadcrumbs from '../../../components/Breadcrumbs';
 import EnquiryForm from '../../../components/ui/EnquiryForm';
 import {
@@ -45,8 +46,8 @@ export async function generateMetadata({ params }: LocationPageProps): Promise<M
     };
   }
 
-  const title = `Construction, Renovation & MEP Services in ${location.city}`;
-  const description = `Turnkey construction, home renovation, interior design & MEP contracting in ${location.city} by MA Enterprises. Certified site engineers & itemized BOQ.`.slice(0, 155);
+  const title = `Plumbing & Electrical Services in ${location.city} | MA Enterprises`;
+  const description = `Professional plumbing engineering, CPVC piping, sanitaryware, and certified electrical contracting in ${location.city} by MA Enterprises. Standardized 2026 rates.`.slice(0, 155);
 
   return {
     title,
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: LocationPageProps): Promise<M
       canonical: `https://maenterprises.in/locations/${location.slug}`,
     },
     openGraph: {
-      title: `Construction, Renovation & MEP in ${location.city} | MA Enterprises`,
+      title: `Plumbing & Electrical Services in ${location.city} | MA Enterprises`,
       description,
       url: `https://maenterprises.in/locations/${location.slug}`,
       siteName: 'MA Enterprises',
@@ -188,7 +189,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-              Construction, Renovation &amp; MEP in {location.city}
+              Plumbing &amp; Electrical Services in {location.city}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
@@ -215,12 +216,16 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
               </div>
               <h3 className="text-xl font-bold">Booking Work in {location.city}?</h3>
               <p className="text-xs text-slate-300">
-                Book a certified site inspection across any sector or society in {location.city}. Inspection fee adjusted 100% in project bill.
+                Book a certified site inspection across any sector or society in {location.city}. Site inspection charges remain separate from work charges.
               </p>
 
               <div className="space-y-2.5 pt-2">
                 <a
-                  href={companyConfig.whatsapp.url}
+                  href={getWhatsAppEnquiryUrl({
+                    department: 'General Enquiry',
+                    serviceName: `Site Inspection in ${location.city}`,
+                    location: location.city
+                  })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/40 transition-transform hover:scale-105"
@@ -287,46 +292,69 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
             </ul>
           </section>
 
-          {/* All 15 Services Available in This Location */}
+          {/* Core Specializations in This Location */}
           <section className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-sky-600">
-                  Complete Service Directory
+                  Confirmed 2026 Price Lists
                 </span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-                  All 15 Services Available in {location.city}
+                  Plumbing &amp; Electrical Services in {location.city}
                 </h2>
               </div>
-              <Link
-                href="/services/plumbing"
-                className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1"
-              >
-                <span>View 16 Plumbing Rates</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="flex items-center gap-3">
+                <Link
+                  href="/plumbing"
+                  className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1"
+                >
+                  <span>48 Plumbing Rates</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/electrical"
+                  className="text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center gap-1"
+                >
+                  <span>29 Electrical Rates</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {servicesData.map((svc) => (
-                <Link
-                  key={svc.id}
-                  href={`/services/${svc.slug}`}
-                  className="p-3.5 rounded-xl border border-slate-200 hover:border-sky-400 bg-slate-50 hover:bg-white transition-all group"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
-                      {svc.title}
-                    </span>
-                    <span className="text-[10px] text-slate-400">
-                      {svc.id === 'plumbing' ? '16 Rates' : 'BOQ'}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-500 line-clamp-1 mt-1">
-                    {svc.shortDesc}
-                  </p>
-                </Link>
-              ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Link
+                href="/plumbing"
+                className="p-5 rounded-2xl border border-slate-200 hover:border-sky-400 bg-slate-50 hover:bg-white transition-all group"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+                    Plumbing &amp; Sanitary Solutions
+                  </span>
+                  <span className="text-xs font-bold text-sky-600 bg-sky-50 px-2 py-0.5 rounded">
+                    48 Rates
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Concealed CPVC piping, wall-hung WC, shower diverters, kitchen sinks, drainage stacks, and complete flat packages.
+                </p>
+              </Link>
+
+              <Link
+                href="/electrical"
+                className="p-5 rounded-2xl border border-slate-200 hover:border-amber-400 bg-slate-50 hover:bg-white transition-all group"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
+                    Electrical Contracting &amp; Wiring
+                  </span>
+                  <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
+                    29 Rates
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Modular switchboards, distribution boards (DB), MCB installation, heavy appliance wiring (AC, geyser), and lighting.
+                </p>
+              </Link>
             </div>
           </section>
 

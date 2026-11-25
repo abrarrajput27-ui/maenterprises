@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Sparkles } from 'lucide-react';
+import { Wrench, Zap, Sparkles, CheckCircle2 } from 'lucide-react';
 
 interface GalleryItem {
   id: number;
-  category: 'architecture' | 'interiors' | 'finishes' | 'mep';
+  category: 'plumbing' | 'electrical';
   title: string;
   scope: string;
   image: string;
@@ -16,174 +16,204 @@ interface GalleryItem {
 const galleryData: GalleryItem[] = [
   {
     id: 1,
-    category: 'architecture',
-    title: 'Modern Indian Villa Architecture',
-    scope: 'RCC Framed Structure • High-Ceiling Elevations • Turnkey Construction',
-    image: '/assets/luxury-villa-exterior.jpg',
-    tag: 'Villa Architecture'
+    category: 'plumbing',
+    title: 'Luxury Bathroom Suite & Sanitary Fitting',
+    scope: 'Wall-Hung Commode • Thermostatic Rain Shower Diverter • Countertop Basin',
+    image: '/assets/luxury-bathroom-suite.jpg',
+    tag: 'Sanitary Ware'
   },
   {
     id: 2,
-    category: 'interiors',
-    title: 'Contemporary Luxury Living Room',
-    scope: 'Bespoke Wall Paneling • Concealed Cove Lighting • Custom Acoustic Styling',
-    image: '/assets/interior-living-room.jpg',
-    tag: 'Interior Living'
+    category: 'plumbing',
+    title: 'Concealed CPVC Water Supply Pipelines',
+    scope: 'Hydrostatic Pressure Tested • Astral/Ashirvad CPVC • Zero-Leak Manifold',
+    image: '/assets/hd-plumbing-pipes.jpg',
+    tag: 'Concealed Piping'
   },
   {
     id: 3,
-    category: 'finishes',
-    title: 'Italian Marble & Large-Format Porcelain Tiling',
-    scope: '4x2 & 6x4 Vitrified Slabs • Precision Laser Leveling • Zero-Stain Epoxy',
-    image: '/assets/tile-marble-luxury.jpg',
-    tag: 'Floor & Wall Tiling'
+    category: 'plumbing',
+    title: 'Concealed Leakage Diagnostics & Joint Seepage Repair',
+    scope: 'Acoustic Diagnostic Testing • Surgical Tile Intervention • Pressure Restored',
+    image: '/assets/hd-leak-repair.jpg',
+    tag: 'Leakage Diagnostics'
   },
   {
     id: 4,
-    category: 'interiors',
-    title: 'Turnkey Modular Kitchen Fitout',
-    scope: 'Marine-Grade BWP Ply • Soft-Close Hardware • Quartz Countertop & RO Plumbing',
-    image: '/assets/modular-kitchen.jpg',
-    tag: 'Modular Kitchen'
+    category: 'plumbing',
+    title: 'Overhead Water Storage Tank & Manifold Piping',
+    scope: 'Ball Valve Isolation • Auto Float Valve • Vent Pipe • Heavy Drain Washout',
+    image: '/assets/hd-water-tank.jpg',
+    tag: 'Storage Tanks'
   },
   {
     id: 5,
-    category: 'interiors',
-    title: 'Master Bedroom Architectural Accent Suite',
-    scope: 'Acoustic Headboard Wall • Concealed Wardrobes • Warm Ambient Lighting',
-    image: '/assets/luxury-bedroom.jpg',
-    tag: 'Bedroom Styling'
+    category: 'plumbing',
+    title: 'Hydrostatic CPVC Pressure Testing',
+    scope: '10 Bar Pressure Gauge Calibration • Zero Drop Holding • Pre-Concealment Proof',
+    image: '/assets/hd-pressure-test.jpg',
+    tag: 'Pressure Testing'
   },
   {
     id: 6,
-    category: 'finishes',
-    title: 'Luxury Bathroom Suite & Sanitary Fitting',
-    scope: 'Wall-Hung Commode • Thermostatic Rain Shower Diverter • Countertop Vanity',
-    image: '/assets/luxury-bathroom-suite.jpg',
-    tag: 'Sanitary & Bath'
+    category: 'plumbing',
+    title: 'High-Rise Building Shaft Plumbing & Stacks',
+    scope: '110mm SWR PVC Soil Waste • Acoustic Clamping • Floor Trap Odor Barrier',
+    image: '/assets/hd-building-plumbing.jpg',
+    tag: 'Shaft Stacks'
   },
   {
     id: 7,
-    category: 'finishes',
-    title: 'Architectural False Ceiling & Magnetic Track Lights',
-    scope: 'Saint-Gobain Gyproc • Zero-Sag Framing • Linear LED Lighting Integration',
-    image: '/assets/false-ceiling-lighting.jpg',
-    tag: 'False Ceiling'
+    category: 'electrical',
+    title: 'Industrial & Apartment Distribution Board (DB)',
+    scope: 'Havells/Legrand MCB Setup • RCCB Protection • Load Balancing to IS 732',
+    image: '/assets/electrical-breaker-box.jpg',
+    tag: 'Distribution Board'
   },
   {
     id: 8,
-    category: 'architecture',
-    title: 'Terrace Garden Pergola & Cool-Roofing',
-    scope: 'Waterproof Terrace Bed • MS Pergola Frame • Reflective Thermal Coating',
-    image: '/assets/terrace-pergola.jpg',
-    tag: 'Terrace & Roof'
+    category: 'electrical',
+    title: 'Commercial Panel Dressing & Cable Routing',
+    scope: 'Neat Phase Segregation • Fire-Retardant FRLS Cables • Phase Monitoring',
+    image: '/assets/electrical-panels.jpg',
+    tag: 'Electrical Panels'
+  },
+  {
+    id: 9,
+    category: 'electrical',
+    title: 'Certified Electrician Point Laying & Load Testing',
+    scope: 'Dedicated AC & Geyser Lines • 4.0 sq mm Copper • Polarity Testing',
+    image: '/assets/electrician-service-hd.jpg',
+    tag: 'Point Wiring'
+  },
+  {
+    id: 10,
+    category: 'electrical',
+    title: 'Architectural Cove & Spot LED Lighting',
+    scope: 'POP Ceiling Cove Lighting • Warm White Drivers • Chandelier Weight Anchoring',
+    image: '/assets/false-ceiling-lighting.jpg',
+    tag: 'Ceiling Lighting'
+  },
+  {
+    id: 11,
+    category: 'electrical',
+    title: 'Heavy Conduit & Safety Earthing Systems',
+    scope: 'Chemical Earthing Pit to IS 3043 • Copper Earth Strip • Conduit Embedding',
+    image: '/assets/electrical-earthing-conduit.jpg',
+    tag: 'Earthing & Safety'
+  },
+  {
+    id: 12,
+    category: 'electrical',
+    title: 'Modular Switchboards & Appliance Wiring',
+    scope: 'Modular Plates • Shuttered Sockets • Fan Step Regulators • Indicator Circuits',
+    image: '/assets/electrical-switch-lighting.jpg',
+    tag: 'Modular Switches'
   }
 ];
 
 export default function InspirationGallery() {
-  const [filter, setFilter] = useState<'all' | 'architecture' | 'interiors' | 'finishes'>('all');
+  const [filter, setFilter] = useState<'all' | 'plumbing' | 'electrical'>('all');
 
   const filteredItems = filter === 'all'
     ? galleryData
     : galleryData.filter((item) => item.category === filter);
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-16 sm:py-20">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div className="space-y-3 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold">
-            <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-            <span>Design Standards &amp; Architectural Inspiration</span>
+    <section className="max-w-7xl mx-auto px-4 py-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="space-y-2 max-w-2xl">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[#0B1F5C] text-xs font-bold">
+            <Sparkles className="w-3.5 h-3.5 text-[#1E9BF0]" />
+            <span>Technical Quality Standards &amp; Workmanship</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Curated Inspiration for Delhi NCR Residences
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            Plumbing &amp; Electrical Project Standards
           </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Explore design concepts, craftsmanship benchmarks, and material finishes engineered by MA Enterprises across modern villas, apartments, and commercial spaces.
+          <p className="text-xs sm:text-sm text-slate-600">
+            Showcase of genuine plumbing installations and certified electrical setups executed across Noida, Greater Noida, Ghaziabad, and Delhi NCR.
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200/80 text-xs">
+        {/* Filter Buttons */}
+        <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
           <button
             onClick={() => setFilter('all')}
-            className={`px-3.5 py-1.5 rounded-xl font-bold transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               filter === 'all'
-                ? 'bg-slate-900 text-white shadow-sm'
+                ? 'bg-[#0B1F5C] text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             All Work
           </button>
           <button
-            onClick={() => setFilter('architecture')}
-            className={`px-3.5 py-1.5 rounded-xl font-bold transition-all ${
-              filter === 'architecture'
-                ? 'bg-slate-900 text-white shadow-sm'
+            onClick={() => setFilter('plumbing')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              filter === 'plumbing'
+                ? 'bg-[#1E9BF0] text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Architecture &amp; Villas
+            <Wrench className="w-3 h-3" />
+            <span>Plumbing</span>
           </button>
           <button
-            onClick={() => setFilter('interiors')}
-            className={`px-3.5 py-1.5 rounded-xl font-bold transition-all ${
-              filter === 'interiors'
-                ? 'bg-slate-900 text-white shadow-sm'
+            onClick={() => setFilter('electrical')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              filter === 'electrical'
+                ? 'bg-amber-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Living &amp; Kitchens
-          </button>
-          <button
-            onClick={() => setFilter('finishes')}
-            className={`px-3.5 py-1.5 rounded-xl font-bold transition-all ${
-              filter === 'finishes'
-                ? 'bg-slate-900 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Tiling &amp; Finishes
+            <Zap className="w-3 h-3" />
+            <span>Electrical</span>
           </button>
         </div>
       </div>
 
-      {/* Responsive Gallery Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {filteredItems.map((item) => (
           <div
             key={item.id}
-            className="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col justify-end aspect-[4/5]"
+            className="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
           >
-            <Image
-              src={item.image}
-              alt={item.title}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              className="object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            {/* Vignette Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
+            <div className="relative h-56 w-full overflow-hidden bg-slate-900">
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80" />
+              <div className="absolute top-3 left-3">
+                <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full text-white backdrop-blur-md ${
+                  item.category === 'plumbing' ? 'bg-[#1E9BF0]/90' : 'bg-amber-600/90'
+                }`}>
+                  {item.tag}
+                </span>
+              </div>
+            </div>
 
-            <div className="relative z-10 p-5 space-y-2 text-white">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/20 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
-                {item.tag}
-              </span>
-              <h4 className="text-base font-bold leading-snug group-hover:text-amber-300 transition-colors">
-                {item.title}
-              </h4>
-              <p className="text-[11px] text-slate-300 line-clamp-2 leading-relaxed">
-                {item.scope}
-              </p>
+            <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 className="font-bold text-sm text-slate-900 group-hover:text-[#1E9BF0] transition-colors leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                  {item.scope}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-medium text-emerald-700">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span>Verified Quality Standard</span>
+              </div>
             </div>
           </div>
         ))}
-      </div>
-
-      <div className="mt-8 text-center">
-        <p className="text-xs text-slate-600 italic">
-          * Images showcase architectural specifications, material grades, and design standards executed by MA Enterprises across Delhi NCR.
-        </p>
       </div>
     </section>
   );

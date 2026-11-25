@@ -1,228 +1,461 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import PhotographicHero from '../components/hero/PhotographicHero';
-import BeforeAfterSlider from '../components/ui/BeforeAfterSlider';
-import InspirationGallery from '../components/gallery/InspirationGallery';
 import EnquiryForm from '../components/ui/EnquiryForm';
-import { servicesData } from '../data/servicesData';
-import { locationsData } from '../data/locationsData';
-import { plumbingServicesData } from '../data/plumbingServicesData';
 import {
-  Building2,
+  all77Services,
+  visitAndInspectionCharges,
+  contractorIndicativeRates,
+  contractorCoreServices
+} from '../data/rateCard2026';
+import { locationsData } from '../data/locationsData';
+import { companyConfig } from '../data/companyConfig';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
+import {
+  Wrench,
+  Zap,
   CheckCircle2,
   ArrowRight,
   ShieldCheck,
-  HardHat,
   MapPin,
   Clock,
+  Search,
+  MessageCircle,
+  Phone,
+  AlertCircle,
+  FileText,
+  Sparkles,
+  ClipboardCheck,
+  Gauge,
+  Award,
   Layers,
-  Wrench,
-  Award
+  LayoutGrid,
+  List,
+  RotateCcw,
+  X,
+  ExternalLink
 } from 'lucide-react';
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<'all' | 'plumbing' | 'electrical'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [templateModalOpen, setTemplateModalOpen] = useState(false);
+
+  // Distinct categories based on active department tab
+  const availableCategories = React.useMemo(() => {
+    const list = activeTab === 'all' 
+      ? all77Services 
+      : all77Services.filter(s => s.serviceType === activeTab);
+    return Array.from(new Set(list.map(s => s.category)));
+  }, [activeTab]);
+
+  const filteredRates = all77Services.filter((svc) => {
+    const matchesTab = activeTab === 'all' || svc.serviceType === activeTab;
+    const matchesCategory = selectedCategory === 'all' || svc.category === selectedCategory;
+    const matchesSearch =
+      svc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      svc.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (svc.description && svc.description.toLowerCase().includes(searchQuery.toLowerCase()));
+    return matchesTab && matchesCategory && matchesSearch;
+  });
+
+  // 8 High-Impact Featured Services (4 Plumbing, 4 Electrical)
+  const featuredServices = [
+    // Plumbing
+    {
+      id: 'plumb-cpvc-concealed-bath',
+      name: 'CPVC Concealed Bathroom Fitting',
+      category: 'Bathroom Plumbing',
+      type: 'plumbing' as const,
+      price: '₹9,000',
+      unit: 'starting price',
+      description: 'Concealed CPVC hot & cold water piping within wall chases with zero-leak hydrostatic pressure testing.',
+      image: '/assets/hd-plumbing-pipes.jpg'
+    },
+    {
+      id: 'plumb-wallhung-wc',
+      name: 'Wall Hung WC Installation',
+      category: 'Toilet Fitting',
+      type: 'plumbing' as const,
+      price: '₹3,000',
+      unit: 'starting price',
+      description: 'Mounting designer wall-hung commode on concealed frame, inlet/outlet gasket fitting & weight testing.',
+      image: '/assets/hd-toilet-flush.jpg'
+    },
+    {
+      id: 'plumb-diverter-3in1',
+      name: '3-in-1 Diverter Installation',
+      category: 'Shower Systems',
+      type: 'plumbing' as const,
+      price: '₹1,800',
+      unit: 'starting price',
+      description: 'Concealed 3-way diverter valve body mounting controlling rain shower, hand shower, and spout.',
+      image: '/assets/hd-shower-diverter-clean.jpg'
+    },
+    {
+      id: 'plumb-pkg-2bhk',
+      name: 'Complete 2 BHK Plumbing Package',
+      category: 'Full Apartment',
+      type: 'plumbing' as const,
+      price: '₹45,000',
+      unit: 'starting price',
+      description: 'Turnkey 2 BHK flat plumbing: 2 bathrooms, 1 kitchen, balcony washing points, main header, and testing.',
+      image: '/assets/hd-building-plumbing.jpg'
+    },
+    // Electrical
+    {
+      id: 'elec-db-install',
+      name: 'Distribution Board (DB) Installation',
+      category: 'Distribution Board',
+      type: 'electrical' as const,
+      price: '₹4,000',
+      unit: 'starting price',
+      description: '4-way to 12-way double-door DB mounting, neutral busbar grounding, and circuit isolation.',
+      image: '/assets/electrical-panels.jpg'
+    },
+    {
+      id: 'elec-ac-point',
+      name: 'AC Point Installation',
+      category: 'Appliance Wiring',
+      type: 'electrical' as const,
+      price: '₹2,500',
+      unit: 'starting price',
+      description: 'Dedicated 4.0 sq mm copper line wiring, 25A modular starter switch, and direct MCB channel.',
+      image: '/assets/electrical-wiring-hd.jpg'
+    },
+    {
+      id: 'elec-mcb-install',
+      name: 'MCB Installation',
+      category: 'Safety Protection',
+      type: 'electrical' as const,
+      price: '₹500',
+      unit: 'starting price',
+      description: 'Single/Double pole miniature circuit breaker installation on DIN-rail with calibrated overload protection.',
+      image: '/assets/electrical-breaker-box.jpg'
+    },
+    {
+      id: 'elec-chandelier-install',
+      name: 'Chandelier Installation',
+      category: 'Lighting Fixtures',
+      type: 'electrical' as const,
+      price: '₹4,000',
+      unit: 'starting price',
+      description: 'Heavy ceiling anchor mounting, frame suspension, crystal wiring, and weight load verification.',
+      image: '/assets/false-ceiling-lighting.jpg'
+    }
+  ];
+
   const websiteJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
+    '@type': 'HomeAndConstructionBusiness',
     name: 'MA Enterprises',
     url: 'https://maenterprises.in',
-    description: 'Premier construction, renovation, interior design and turnkey MEP engineering platform in Delhi NCR.',
+    telephone: companyConfig.phone.primary,
+    description: 'Premier plumbing and certified electrical contracting platform serving Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Begampur',
+      addressLocality: 'Greater Noida',
+      addressRegion: 'Uttar Pradesh',
+      postalCode: '201306',
+      addressCountry: 'IN'
+    },
+    areaServed: ['Noida', 'Greater Noida', 'Ghaziabad', 'Delhi NCR']
   };
 
   return (
-    <div className="bg-[#FAF9F6] text-slate-900 selection:bg-amber-500 selection:text-white">
+    <div className="bg-[#FAF9F6] text-slate-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
-      {/* 1. PHOTOGRAPHIC LUXURY HERO WITH OPTIONAL 3D MODEL ACCENT */}
+
+      {/* 1. HERO SECTION */}
       <PhotographicHero />
 
-      {/* 2. VALUE PROPOSITION STRIP */}
-      <section className="bg-slate-950 text-white py-6 px-4 border-b border-slate-800">
+      {/* 2. STATS & CREDIBILITY STRIP */}
+      <section className="bg-[#0B1F5C] text-white py-6 px-4 border-b border-blue-900/60 shadow-inner">
         <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-          <div className="p-3 border-r border-slate-800 last:border-none">
-            <div className="text-2xl sm:text-3xl font-black text-amber-400">15</div>
-            <div className="text-xs text-slate-300 font-medium">Core Construction Verticals</div>
+          <div className="p-3 border-r border-blue-800/60 last:border-none">
+            <div className="text-2xl sm:text-3xl font-black text-sky-400">48</div>
+            <div className="text-xs text-slate-200 font-medium">Plumbing Services (2026)</div>
           </div>
-          <div className="p-3 border-r border-slate-800 last:border-none">
-            <div className="text-2xl sm:text-3xl font-black text-emerald-400">16</div>
-            <div className="text-xs text-slate-300 font-medium">Preserved Plumbing Rates</div>
+          <div className="p-3 border-r border-blue-800/60 last:border-none">
+            <div className="text-2xl sm:text-3xl font-black text-amber-400">29</div>
+            <div className="text-xs text-slate-200 font-medium">Electrical Services (2026)</div>
           </div>
-          <div className="p-3 border-r border-slate-800 last:border-none">
-            <div className="text-2xl sm:text-3xl font-black text-sky-400">100%</div>
-            <div className="text-xs text-slate-300 font-medium">Itemized Transparent BOQ</div>
+          <div className="p-3 border-r border-blue-800/60 last:border-none">
+            <div className="text-2xl sm:text-3xl font-black text-white">8</div>
+            <div className="text-xs text-slate-200 font-medium">Clear Visit &amp; Inspection Fees</div>
           </div>
           <div className="p-3">
-            <div className="text-2xl sm:text-3xl font-black text-teal-400">NBC 2016</div>
-            <div className="text-xs text-slate-300 font-medium">Safety Standard Execution</div>
+            <div className="text-2xl sm:text-3xl font-black text-emerald-400">4 Hubs</div>
+            <div className="text-xs text-slate-200 font-medium">Noida, Gr. Noida, Ghaziabad, Delhi</div>
           </div>
         </div>
       </section>
 
-      {/* 3. INTERACTIVE BEFORE & AFTER TRANSFORMATION SLIDER */}
+      {/* 3. DUAL SPECIALIZATION: PLUMBING & ELECTRICAL */}
       <section className="max-w-7xl mx-auto px-4 py-16 sm:py-20">
-        <BeforeAfterSlider
-          beforeImage="/assets/renovation-before.jpg"
-          afterImage="/assets/renovation-after.jpg"
-          beforeLabel="Raw Structural & MEP Phase"
-          afterLabel="Turnkey Completed Luxury Finish"
-          title="Turnkey Architectural Transformation"
-          description="Slide across to witness how MA Enterprises transforms raw concrete framing and concealed piping into luxury finished residences across Delhi NCR."
-        />
-      </section>
-
-      {/* 4. ALL 15 BUSINESS SERVICE CATEGORIES WITH LARGE PHOTOGRAPHS */}
-      <section id="services" className="max-w-7xl mx-auto px-4 py-16 border-t border-slate-200">
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold">
-            <Building2 className="w-3.5 h-3.5 text-amber-700" />
-            <span>Complete Engineering Directory</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-            15 Specialized Construction &amp; Renovation Verticals
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-[#0B1F5C] text-xs font-bold">
+            <ShieldCheck className="w-4 h-4 text-[#1E9BF0]" />
+            <span>CONFIRMED SERVICES</span>
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900">
+            Our Core Specializations
           </h2>
-          <p className="text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            From foundation civil works and bespoke apartment interiors to high-precision tiling and certified plumbing engineering. Explore dedicated scopes, material standards, and BOQ estimates:
+          <p className="text-sm text-slate-600">
+            Professional engineering and certified technician dispatch across Delhi NCR with standardized 2026 price lists.
           </p>
         </div>
 
-        {/* 15 Services Photographic Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {servicesData.map((svc) => (
-            <div
-              key={svc.id}
-              className="group bg-white rounded-3xl border border-slate-200/80 hover:border-amber-500 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden"
-            >
-              <div>
-                {/* Large Authentic Photographic Header */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
-                  <Image
-                    src={svc.heroImage}
-                    alt={`${svc.title} by MA Enterprises in Delhi NCR`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-
-                  <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/20 text-[11px] font-bold text-amber-300 uppercase tracking-wider">
-                    {svc.categoryTag}
-                  </div>
-
-                  <div className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-white/20 backdrop-blur-md border border-white/20 text-white font-mono text-xs flex items-center justify-center font-bold">
-                    #{svc.number}
-                  </div>
-
-                  <div className="absolute bottom-3 left-4 right-4">
-                    <h3 className="text-xl font-bold text-white group-hover:text-amber-300 transition-colors">
-                      {svc.title}
-                    </h3>
-                  </div>
-                </div>
-
-                {/* Card Body */}
-                <div className="p-6 space-y-4">
-                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                    {svc.shortDesc}
-                  </p>
-
-                  {/* Features Checklist */}
-                  <div className="space-y-1.5 pt-2 border-t border-slate-100">
-                    {svc.features.slice(0, 3).map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                        <span className="truncate">{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Card 1: Plumbing */}
+          <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md hover:shadow-xl transition-all flex flex-col justify-between group">
+            <div className="relative h-52 w-full overflow-hidden bg-slate-900">
+              <Image
+                src="/assets/hd-plumbing-pipes.jpg"
+                alt="Plumbing & Sanitary Solutions"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+              <div className="absolute top-4 left-4 p-2.5 rounded-xl bg-white/90 backdrop-blur-md text-[#1E9BF0] shadow">
+                <Wrench className="w-6 h-6" />
               </div>
-
-              {/* Card Footer with Price Policy & Link */}
-              <div className="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Rate Policy:</span>
-                  <span className="text-xs font-extrabold text-slate-900">
-                    {svc.id === 'plumbing' ? 'From ₹399 (16 Sub-rates)' : svc.pricing.startingPrice}
-                  </span>
-                </div>
-
-                <Link
-                  href={`/services/${svc.slug}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 group-hover:bg-amber-600 text-white text-xs font-bold transition-all group-hover:translate-x-0.5"
-                >
-                  <span>Explore Scope</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+              <div className="absolute top-4 right-4 text-xs font-bold text-white bg-[#0B1F5C]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+                48 Services Listed
+              </div>
+              <div className="absolute bottom-4 left-4 right-4">
+                <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-sky-300 transition-colors">
+                  Plumbing &amp; Sanitary Solutions
+                </h3>
               </div>
             </div>
-          ))}
+
+            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                  Concealed CPVC hot &amp; cold water supply, bathroom sanitary fittings, wall-hung WC installation, PVC drainage pipelines, and complete flat plumbing packages.
+                </p>
+
+                <ul className="text-xs text-slate-700 space-y-2.5 mb-6">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>Bathroom Sada Fitting (₹8,000) &amp; Premium (₹12,000)</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>Concealed CPVC Bathroom Piping (₹9,000)</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>Complete 2/3/4 BHK Plumbing Packages from ₹45,000</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
+                    <span>Plumbing Site Inspection: <strong>₹1,500</strong></span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <Link
+                  href="/plumbing"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1E9BF0] hover:text-[#0B1F5C] transition-colors"
+                >
+                  <span>View Full 48 Plumbing Rates</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
+                <a
+                  href={getWhatsAppEnquiryUrl({
+                    department: 'Plumbing',
+                    serviceName: 'Plumbing & Sanitary Solutions'
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-[#1E9BF0] text-white font-bold text-xs hover:bg-[#1880c7] transition-colors shadow-sm"
+                >
+                  Book Plumber
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2: Electrical */}
+          <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md hover:shadow-xl transition-all flex flex-col justify-between group">
+            <div className="relative h-52 w-full overflow-hidden bg-slate-900">
+              <Image
+                src="/assets/electrical-panels.jpg"
+                alt="Electrical Contracting & Installations"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+              <div className="absolute top-4 left-4 p-2.5 rounded-xl bg-white/90 backdrop-blur-md text-amber-600 shadow">
+                <Zap className="w-6 h-6" />
+              </div>
+              <div className="absolute top-4 right-4 text-xs font-bold text-white bg-amber-600/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+                29 Services Listed
+              </div>
+              <div className="absolute bottom-4 left-4 right-4">
+                <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-amber-300 transition-colors">
+                  Electrical Contracting &amp; Wiring
+                </h3>
+              </div>
+            </div>
+
+            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                  Modular switch fitting, MCB distribution board installation, appliance point laying (AC, geyser), chandelier &amp; panel lighting, and complete flat wiring.
+                </p>
+
+                <ul className="text-xs text-slate-700 space-y-2.5 mb-6">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>Point Installation: Light (₹1,500), Fan (₹1,600), AC (₹2,500)</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>Modular Switch Fitting (₹150) &amp; Socket Fitting (₹200)</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>Distribution Board (DB) Installation (₹4,000) &amp; Wiring (₹2,500)</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>Electrical Site Inspection: <strong>₹1,500</strong></span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <Link
+                  href="/electrical"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-600 hover:text-[#0B1F5C] transition-colors"
+                >
+                  <span>View Full 29 Electrical Rates</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
+                <a
+                  href={getWhatsAppEnquiryUrl({
+                    department: 'Electrical',
+                    serviceName: 'Electrical Contracting & Wiring'
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-[#0B1F5C] text-white font-bold text-xs hover:bg-[#1E9BF0] transition-colors shadow-sm"
+                >
+                  Book Electrician
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 5. CURATED ARCHITECTURAL INSPIRATION GALLERY */}
-      <InspirationGallery />
-
-      {/* 6. PRESERVED 16 PLUMBING SERVICES SHOWCASE */}
-      <section className="bg-gradient-to-br from-[#07111e] via-[#0b1c30] to-[#07111e] text-white py-16 sm:py-20 px-4">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-800 pb-8">
+      {/* 4. ATTRACTIVE FEATURED SERVICES SHOWCASE (8 CARDS) */}
+      <section className="bg-white py-16 sm:py-20 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold">
-                <Wrench className="w-3.5 h-3.5" />
-                <span>100% Rate Card Preserved</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                Master Plumbing &amp; Sanitary Solutions
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0B1F5C] text-xs font-bold border border-blue-100">
+                <Sparkles className="w-3.5 h-3.5 text-[#1E9BF0]" />
+                <span>POPULAR SOLUTIONS</span>
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                Featured Plumbing &amp; Electrical Services
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300">
-                All 16 specialized plumbing services from the original live platform, featuring certified technicians, acoustic leak detection, booster pumps, and guaranteed warranties.
+              <p className="text-xs sm:text-sm text-slate-600">
+                Verified high-demand services backed by official 2026 starting rates, professional photography, and instant WhatsApp booking.
               </p>
             </div>
 
-            <Link
-              href="/services/plumbing-services"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-all hover:scale-105 shrink-0 shadow-lg shadow-amber-950/40"
-            >
-              <span>View All 16 Rate Cards &amp; Specs</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/plumbing"
+                className="px-4 py-2 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 font-bold text-xs transition-colors"
+              >
+                All 48 Plumbing
+              </Link>
+              <Link
+                href="/electrical"
+                className="px-4 py-2 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 font-bold text-xs transition-colors"
+              >
+                All 29 Electrical
+              </Link>
+            </div>
           </div>
 
-          {/* 16 Services Grid Preview */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {plumbingServicesData.map((p) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featuredServices.map((svc) => (
               <div
-                key={p.id}
-                className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/60 transition-all flex flex-col justify-between"
+                key={svc.id}
+                className="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:border-[#1E9BF0]/60 hover:shadow-lg transition-all flex flex-col justify-between group"
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-mono text-amber-400 font-bold">#0{p.id}</span>
-                    <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold text-[10px]">
-                      {p.tag}
+                <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                  <Image
+                    src={svc.image}
+                    alt={svc.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                  <div className="absolute top-3 left-3">
+                    <span
+                      className={`text-[10px] font-bold px-2.5 py-1 rounded-md backdrop-blur-sm shadow-xs ${
+                        svc.type === 'plumbing'
+                          ? 'bg-sky-900/90 text-sky-200 border border-sky-700/50'
+                          : 'bg-amber-900/90 text-amber-200 border border-amber-700/50'
+                      }`}
+                    >
+                      {svc.category}
                     </span>
                   </div>
-                  <h4 className="font-bold text-sm text-white line-clamp-2">
-                    {p.title}
-                  </h4>
-                  <p className="text-[11px] text-slate-400 line-clamp-2">
-                    {p.desc}
-                  </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-                  <span className="text-xs font-black text-amber-400">
-                    {p.pricing.starting}
-                  </span>
-                  <Link
-                    href="/services/plumbing-services"
-                    className="text-[11px] text-slate-300 hover:text-white font-medium transition-colors"
-                  >
-                    Rates &rarr;
-                  </Link>
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div>
+                    <h3 className="font-bold text-sm sm:text-base text-slate-900 group-hover:text-[#1E9BF0] transition-colors leading-snug">
+                      {svc.name}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed mt-2 line-clamp-2">
+                      {svc.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Starting At</span>
+                      <span className="text-lg font-black text-[#0B1F5C] font-mono">{svc.price}</span>
+                    </div>
+
+                    <a
+                      href={getWhatsAppEnquiryUrl({
+                        department: svc.type === 'plumbing' ? 'Plumbing' : 'Electrical',
+                        serviceName: svc.name,
+                        price: svc.price
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#1E9BF0] hover:bg-[#1880c7] text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Quote</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
@@ -230,162 +463,1059 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. DELHI NCR REGIONAL HUBS */}
-      <section id="locations" className="max-w-7xl mx-auto px-4 py-16 sm:py-20">
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold">
-            <MapPin className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Dedicated Regional Hubs</span>
+      {/* OFFICIAL CONTRACTOR TEMPLATE SHOWCASE: CIVIL & PLUMBING CONTRACTOR */}
+      <section id="contractor-showcase" className="bg-gradient-to-b from-white via-slate-50 to-white py-16 sm:py-24 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 space-y-12">
+          {/* Header Banner */}
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0B1F5C] to-[#1E9BF0] text-white text-xs font-bold shadow-md">
+              <Award className="w-4 h-4 text-amber-400" />
+              <span>M A ENTERPRISES — PLUMBING &amp; CIVIL CONTRACTOR</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+              Civil &amp; Plumbing Contractor Services
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 font-medium">
+              <span className="text-[#1E9BF0] font-bold">Build Better... Live Better...</span> • Your Trusted Contractor across Ghaziabad City (Masuri), Noida, Greater Noida &amp; Delhi NCR
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 text-xs font-bold text-slate-600">
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 flex items-center gap-1">
+                ⭐ Quality Work Our Priority
+              </span>
+              <span className="px-3 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-200 flex items-center gap-1">
+                👥 One Team... Multiple Solutions...
+              </span>
+              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 flex items-center gap-1">
+                🛡️ Professional Service • Transparent Deal
+              </span>
+            </div>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Serving Delhi NCR With Localized Teams
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            We maintain dedicated engineering teams, transport vans, and equipment stations across each major Delhi NCR corridor. Explore localized sector coverage:
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {locationsData.map((loc) => (
-            <div
-              key={loc.slug}
-              className="bg-white rounded-3xl border border-slate-200/90 hover:border-emerald-500 shadow-sm hover:shadow-xl transition-all p-6 flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">{loc.city}</h3>
-                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 px-2.5 py-0.5 rounded-md bg-emerald-50">
-                  {loc.region}
-                </span>
-                <p className="text-xs text-slate-600 line-clamp-3">
-                  {loc.description}
-                </p>
+          {/* 7 Core Services Horizontal Grid (Exact from Official Flyer) */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
+                  <span className="w-2.5 h-6 rounded-full bg-[#1E9BF0]" />
+                  <span>Our 7 Core Contracting Services</span>
+                </h3>
+                <p className="text-xs text-slate-500">Itemized civil, plumbing and electrical infrastructure services</p>
+              </div>
+              <span className="text-xs font-bold text-sky-600 hidden sm:inline-block">Standardized Indicative Rates</span>
+            </div>
 
-                <div className="space-y-1 pt-2">
-                  <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                    Core Corridors:
-                  </div>
-                  {loc.featuredAreas.slice(0, 2).map((area, idx) => (
-                    <div key={idx} className="text-xs text-slate-700 truncate">
-                      • {area}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4">
+              {contractorCoreServices.map((svc) => (
+                <div
+                  key={svc.id}
+                  className="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#1E9BF0] shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative h-28 sm:h-32 w-full bg-slate-100 overflow-hidden">
+                      <Image
+                        src={svc.image}
+                        alt={svc.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 15vw"
+                      />
                     </div>
-                  ))}
+                    <div className="p-2.5 space-y-1">
+                      <h4 className="text-[11px] sm:text-xs font-black text-slate-900 line-clamp-1 leading-snug">{svc.title}</h4>
+                      <div className="text-xs font-mono font-bold text-[#0B1F5C]">{svc.rate}</div>
+                      <p className="text-[10px] text-slate-500 line-clamp-2 leading-tight">{svc.desc}</p>
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 pt-0">
+                    <a
+                      href={getWhatsAppEnquiryUrl({
+                        department: 'Civil & Plumbing Contractor',
+                        serviceName: svc.title,
+                        price: svc.rate
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-1.5 rounded-lg bg-[#0B1F5C] hover:bg-[#1E9BF0] text-white font-bold text-[10px] flex items-center justify-center gap-1 transition-colors"
+                    >
+                      <MessageCircle className="w-3 h-3 text-emerald-400" />
+                      <span>Book</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 3-Column Block: Indicative Rate List + Payment Terms + Why Choose Us / Flyer */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            {/* Column 1: Official Indicative Rate List (7 spans) */}
+            <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md">
+                    OFFICIAL CONTRACTOR RATES
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-1">
+                    Rate List (Indicative)
+                  </h3>
+                  <p className="text-xs text-slate-500">Standard rates per point, meter, bath and chamber unit</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                    7 Standardized Items
+                  </span>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100">
-                <Link
-                  href={`/locations/${loc.slug}`}
-                  className="flex items-center justify-between text-xs font-bold text-emerald-600 hover:text-emerald-700"
+              <div className="divide-y divide-slate-100 overflow-hidden">
+                {contractorIndicativeRates.map((item) => (
+                  <div
+                    key={item.id}
+                    className="py-3 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 px-2 rounded-xl transition-colors"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-slate-200 bg-slate-100">
+                        <Image
+                          src={item.image}
+                          alt={item.name}
+                          fill
+                          className="object-cover"
+                          sizes="48px"
+                        />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-sm text-slate-900">{item.name}</span>
+                          {item.badge && (
+                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">
+                              {item.badge}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-slate-500 line-clamp-1">{item.description}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                      <div className="text-right">
+                        <span className="font-mono font-black text-sm sm:text-base text-[#0B1F5C] block">
+                          {item.rateRange}
+                        </span>
+                        <span className="text-[10px] text-slate-400 font-medium">/{item.unit}</span>
+                      </div>
+
+                      <a
+                        href={getWhatsAppEnquiryUrl({
+                          department: 'Civil & Plumbing',
+                          serviceName: item.name,
+                          price: `${item.rateRange} / ${item.unit}`
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1.5 rounded-lg bg-[#1E9BF0] hover:bg-[#1880c7] text-white font-bold text-xs flex items-center gap-1 shadow-xs transition-colors"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>Enquire</span>
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                <span>
+                  Indicative contracting rates apply across residential, commercial and infrastructure projects. Final billing based on site measurements and approved BOQ.
+                </span>
+              </div>
+            </div>
+
+            {/* Column 2: Payment Terms & Why Choose Us & Template Preview (5 spans) */}
+            <div className="lg:col-span-5 space-y-6">
+              {/* Payment Terms Card (30% - 40% - 30%) */}
+              <div className="bg-[#0B1F5C] text-white rounded-3xl p-6 sm:p-7 border border-blue-900 shadow-xl space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-6 rounded-full bg-amber-400" />
+                    <h3 className="text-xl font-black tracking-tight text-white">Payment Terms</h3>
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-amber-300 font-mono text-xs font-bold">
+                    Standard Milestones
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 pt-2">
+                  {/* 30% Advance */}
+                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 text-center space-y-1">
+                    <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-sm sm:text-base font-mono inline-block shadow-md">
+                      30%
+                    </span>
+                    <h4 className="font-black text-xs text-white pt-1">Advance</h4>
+                    <p className="text-[10px] text-slate-300 leading-tight">(Work Start)</p>
+                  </div>
+
+                  {/* 40% Progress */}
+                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 text-center space-y-1">
+                    <span className="px-2 py-0.5 rounded-full bg-[#1E9BF0] text-white font-black text-sm sm:text-base font-mono inline-block shadow-md">
+                      40%
+                    </span>
+                    <h4 className="font-black text-xs text-white pt-1">During Work</h4>
+                    <p className="text-[10px] text-slate-300 leading-tight">(In Progress)</p>
+                  </div>
+
+                  {/* 30% Completion */}
+                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 text-center space-y-1">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 font-black text-sm sm:text-base font-mono inline-block shadow-md">
+                      30%
+                    </span>
+                    <h4 className="font-black text-xs text-white pt-1">After</h4>
+                    <p className="text-[10px] text-slate-300 leading-tight">(Completion)</p>
+                  </div>
+                </div>
+
+                <p className="text-xs text-slate-300 leading-relaxed border-t border-white/10 pt-3">
+                  Transparent milestone payments protect both parties and ensure verified technical stage-gates before each release.
+                </p>
+              </div>
+
+              {/* Why Choose Us & Operational Hub */}
+              <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-md space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-black text-slate-900">Why Choose Us?</h3>
+                  <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">
+                    Guaranteed Standards
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 text-xs font-bold text-slate-800">
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Quality Work</span>
+                  </div>
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
+                    <span>Experienced Team</span>
+                  </div>
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>On Time Delivery</span>
+                  </div>
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-[#0B1F5C] shrink-0" />
+                    <span>Best Rate</span>
+                  </div>
+                </div>
+
+                {/* Registered Operational Base Banner */}
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-[#0B1F5C] text-white space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-sky-300 font-bold flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-sky-400" />
+                      <span>Ghaziabad City, Masuri</span>
+                    </span>
+                    <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-md font-mono">Hub &amp; Workshop</span>
+                  </div>
+                  <p className="text-[11px] text-slate-300 leading-snug">
+                    Operating base servicing Ghaziabad, Masuri, Noida, Greater Noida and all Delhi NCR sectors with verified field teams.
+                  </p>
+                  <div className="flex items-center gap-2 pt-1">
+                    <a
+                      href="tel:8800984286"
+                      className="flex-1 py-2 rounded-xl bg-white text-[#0B1F5C] font-bold text-xs text-center hover:bg-slate-100 transition-colors"
+                    >
+                      Call 8800984286
+                    </a>
+                    <a
+                      href="https://wa.me/918800984286"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-2 rounded-xl bg-[#1E9BF0] text-white font-bold text-xs text-center hover:bg-[#1880c7] transition-colors"
+                    >
+                      WhatsApp
+                    </a>
+                  </div>
+                </div>
+
+                {/* View Official Flyer Button */}
+                <button
+                  onClick={() => setTemplateModalOpen(true)}
+                  className="w-full py-2.5 rounded-xl border border-slate-300 hover:border-[#1E9BF0] text-slate-700 hover:text-[#1E9BF0] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <span>Explore {loc.city} Hub</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  <FileText className="w-4 h-4 text-sky-500" />
+                  <span>View Official Contractor Rate Template Flyer</span>
+                  <ExternalLink className="w-3.5 h-3.5 ml-1" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Value Ribbon (From Flyer) */}
+          <div className="bg-[#0B1F5C] text-white rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-around gap-4 text-center text-xs sm:text-sm font-bold border border-blue-900 shadow-md">
+            <span className="text-amber-300 flex items-center gap-1.5">
+              ⭐ Professional Service
+            </span>
+            <span className="hidden sm:inline text-white/30">•</span>
+            <span className="text-sky-300 flex items-center gap-1.5">
+              🤝 Transparent Deal
+            </span>
+            <span className="hidden sm:inline text-white/30">•</span>
+            <span className="text-emerald-300 flex items-center gap-1.5">
+              🛡️ Long Lasting Work
+            </span>
+          </div>
+        </div>
+
+        {/* Modal for Official Flyer Preview */}
+        {templateModalOpen && (
+          <div
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setTemplateModalOpen(false)}
+          >
+            <div
+              className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/20 p-4 sm:p-6 space-y-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                <div className="flex items-center gap-2">
+                  <Award className="w-5 h-5 text-[#1E9BF0]" />
+                  <h3 className="font-black text-base sm:text-lg text-slate-900">
+                    Official M A Enterprises Contractor Template &amp; Rate List
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setTemplateModalOpen(false)}
+                  className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="relative w-full h-[60vh] max-h-[600px] rounded-2xl overflow-hidden bg-slate-950 flex items-center justify-center">
+                <Image
+                  src="/assets/ma-enterprises-contractor-template.jpg"
+                  alt="Official M A Enterprises Contractor Template"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-600">
+                <span>Plumbing &amp; Civil Contractor • Ghaziabad City, Masuri</span>
+                <div className="flex items-center gap-3">
+                  <a
+                    href="tel:8800984286"
+                    className="px-4 py-2 rounded-xl bg-slate-100 font-bold text-slate-800 hover:bg-slate-200"
+                  >
+                    Call: 8800984286
+                  </a>
+                  <a
+                    href="https://wa.me/918800984286"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-xl bg-[#1E9BF0] font-bold text-white hover:bg-[#1880c7]"
+                  >
+                    WhatsApp Enquiry
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* 5. WORK PROCESS: OUR PROVEN 4-STEP PROCESS */}
+      <section className="bg-slate-50 py-16 sm:py-20 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 space-y-12">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B1F5C] text-white text-xs font-bold">
+              <Layers className="w-3.5 h-3.5 text-sky-400" />
+              <span>CLEAR WORK PROCESS</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              Our 4-Step Engineering Process
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              From preliminary inspection to pressure-tested handover, our standard procedure guarantees technical safety, zero hidden charges, and total transparency.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Step 1 */}
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#1E9BF0] flex items-center justify-center font-black text-lg border border-blue-100">
+                01
+              </div>
+              <h3 className="font-bold text-base text-slate-900">
+                Select Service or Book Visit
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Choose from our 77 published 2026 price list services or request an on-site inspection visit (Plumbing ₹1,500 / Electrical ₹1,500 / Dual ₹2,500) via WhatsApp or phone.
+              </p>
+            </div>
+
+            {/* Step 2 */}
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-black text-lg border border-sky-100">
+                02
+              </div>
+              <h3 className="font-bold text-base text-slate-900">
+                Site Diagnostics &amp; BOQ
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                A certified technician visits your property, evaluates pipeline pressure or electrical load, explains the technical scope, and provides an itemized estimate before work begins.
+              </p>
+            </div>
+
+            {/* Step 3 */}
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-black text-lg border border-amber-100">
+                03
+              </div>
+              <h3 className="font-bold text-base text-slate-900">
+                Execution &amp; Pressure Testing
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Work is performed strictly using certified materials and IS codes. All CPVC pipelines undergo hydrostatic pressure testing; electrical distribution boards are balanced and grounded.
+              </p>
+            </div>
+
+            {/* Step 4 */}
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-lg border border-emerald-100">
+                04
+              </div>
+              <h3 className="font-bold text-base text-slate-900">
+                Quality Handover &amp; Support
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Customer conducts joint testing of fixtures or circuits. Final billing follows the agreed scope rates with our workmanship and anti-leakage assurance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. MASTER 2026 PRICE LIST RATE CARD (ALL 77 ITEMS WITH CARDS & IMAGES) */}
+      <section id="rate-card" className="bg-slate-50 py-16 sm:py-20 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 space-y-8">
+          {/* Header */}
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0B1F5C] text-white text-xs font-bold shadow-xs">
+              <FileText className="w-3.5 h-3.5 text-sky-400" />
+              <span>OFFICIAL 2026 CUSTOMER PRICE LIST</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              Standardized 2026 Rate Card
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Browse all 77 plumbing and electrical services. Every card features authentic service photography, transparent starting rates, and instant 1-click booking.
+            </p>
+          </div>
+
+          {/* Interactive Controls Bar */}
+          <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            {/* Top Row: Department Filter Tabs, Search & View Switcher */}
+            <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+              {/* Department Tabs */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                <button
+                  onClick={() => {
+                    setActiveTab('all');
+                    setSelectedCategory('all');
+                  }}
+                  className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                    activeTab === 'all'
+                      ? 'bg-[#0B1F5C] text-white shadow-md'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>All (77 Items)</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveTab('plumbing');
+                    setSelectedCategory('all');
+                  }}
+                  className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                    activeTab === 'plumbing'
+                      ? 'bg-[#1E9BF0] text-white shadow-md'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  <Wrench className="w-3.5 h-3.5 text-sky-300" />
+                  <span>Plumbing (48 Items)</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveTab('electrical');
+                    setSelectedCategory('all');
+                  }}
+                  className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                    activeTab === 'electrical'
+                      ? 'bg-amber-600 text-white shadow-md'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  <Zap className="w-3.5 h-3.5 text-amber-300" />
+                  <span>Electrical (29 Items)</span>
+                </button>
+              </div>
+
+              {/* Search & View Mode Switcher */}
+              <div className="flex items-center gap-3 w-full lg:w-auto">
+                {/* Search Box */}
+                <div className="relative flex-1 lg:w-72">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <input
+                    type="text"
+                    placeholder="Search any service, pipe, switch..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-10 pr-9 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#1E9BF0] bg-slate-50 focus:bg-white transition-colors"
+                  />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 p-0.5"
+                      title="Clear search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                {/* Grid / Table View Switcher */}
+                <div className="flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0">
+                  <button
+                    onClick={() => setViewMode('grid')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                      viewMode === 'grid'
+                        ? 'bg-white text-[#0B1F5C] shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                    title="Cards Grid View"
+                  >
+                    <LayoutGrid className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Cards</span>
+                  </button>
+                  <button
+                    onClick={() => setViewMode('table')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                      viewMode === 'table'
+                        ? 'bg-white text-[#0B1F5C] shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                    title="Compact Table View"
+                  >
+                    <List className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Table</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Row: Subcategory Filter Chips */}
+            <div className="pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1">
+              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">
+                Category:
+              </span>
+              <button
+                onClick={() => setSelectedCategory('all')}
+                className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  selectedCategory === 'all'
+                    ? 'bg-[#0B1F5C] text-white font-bold'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                All Categories
+              </button>
+              {availableCategories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                    selectedCategory === cat
+                      ? 'bg-[#1E9BF0] text-white font-bold'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Results Summary Bar */}
+          <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+            <span>
+              Showing <strong className="text-slate-900">{filteredRates.length}</strong> standardized services
+              {activeTab !== 'all' && ` in ${activeTab.toUpperCase()}`}
+              {selectedCategory !== 'all' && ` • ${selectedCategory}`}
+              {searchQuery && ` matching "${searchQuery}"`}
+            </span>
+            {(selectedCategory !== 'all' || searchQuery || activeTab !== 'all') && (
+              <button
+                onClick={() => {
+                  setActiveTab('all');
+                  setSelectedCategory('all');
+                  setSearchQuery('');
+                }}
+                className="text-[#1E9BF0] hover:underline font-bold flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Reset all filters</span>
+              </button>
+            )}
+          </div>
+
+          {/* 6A. CARDS GRID VIEW (DEFAULT) */}
+          {viewMode === 'grid' && (
+            <>
+              {filteredRates.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {filteredRates.map((svc) => (
+                    <div
+                      key={svc.id}
+                      className="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#1E9BF0]/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                    >
+                      <div>
+                        {/* Top Photographic Image with Badges */}
+                        <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
+                          {svc.image ? (
+                            <Image
+                              src={svc.image}
+                              alt={svc.name}
+                              fill
+                              className="object-cover group-hover:scale-105 transition-transform duration-500"
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-[#0B1F5C] flex items-center justify-center text-white">
+                              <Wrench className="w-8 h-8 opacity-40" />
+                            </div>
+                          )}
+
+                          {/* Top Badges Overlay */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/30" />
+
+                          <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md shadow-xs ${
+                                svc.serviceType === 'plumbing'
+                                  ? 'bg-[#0B1F5C]/90 text-sky-300 border border-sky-400/40'
+                                  : 'bg-amber-950/90 text-amber-300 border border-amber-400/40'
+                              }`}
+                            >
+                              {svc.serviceType === 'plumbing' ? (
+                                <Wrench className="w-3 h-3 text-sky-400" />
+                              ) : (
+                                <Zap className="w-3 h-3 text-amber-400" />
+                              )}
+                              <span className="truncate max-w-[140px]">{svc.category}</span>
+                            </span>
+
+                            <span className="px-2.5 py-1 rounded-full bg-white text-[#0B1F5C] font-mono font-black text-xs shadow-md border border-white shrink-0">
+                              {svc.priceFormatted}
+                            </span>
+                          </div>
+
+                          {/* Unit Indicator Pill (Bottom Right of Image) */}
+                          <div className="absolute bottom-2.5 right-3">
+                            <span className="text-[11px] font-semibold text-white/95 bg-black/60 px-2 py-0.5 rounded-md backdrop-blur-xs">
+                              {svc.unit}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Card Body */}
+                        <div className="p-4 sm:p-5 space-y-2">
+                          <h3 className="font-bold text-base text-slate-900 group-hover:text-[#1E9BF0] transition-colors leading-snug">
+                            {svc.name}
+                          </h3>
+                          {svc.description && (
+                            <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                              {svc.description}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Card Footer: Standard Rate & Actions */}
+                      <div className="p-4 sm:p-5 pt-0">
+                        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                          <div>
+                            <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-semibold">
+                              Starting Rate
+                            </span>
+                            <span className="text-base sm:text-lg font-black text-[#0B1F5C] font-mono leading-none">
+                              {svc.priceFormatted}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1.5">
+                            <a
+                              href="tel:8800984286"
+                              className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                              title="Call 8800984286"
+                              aria-label={`Call about ${svc.name}`}
+                            >
+                              <Phone className="w-3.5 h-3.5" />
+                            </a>
+
+                            <a
+                              href={getWhatsAppEnquiryUrl({
+                                department: svc.serviceType === 'plumbing' ? 'Plumbing' : 'Electrical',
+                                serviceName: svc.name,
+                                price: svc.priceFormatted
+                              })}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#1E9BF0] hover:bg-[#1880c7] text-white font-bold text-xs shadow-xs hover:shadow-md transition-all"
+                            >
+                              <MessageCircle className="w-3.5 h-3.5" />
+                              <span>Book</span>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 space-y-4">
+                  <div className="w-14 h-14 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+                    <Search className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-800">No services match your filters</h3>
+                  <p className="text-xs text-slate-500 max-w-md mx-auto">
+                    Try searching with another keyword or reset the category filters to browse all 77 plumbing and electrical items.
+                  </p>
+                  <button
+                    onClick={() => {
+                      setActiveTab('all');
+                      setSelectedCategory('all');
+                      setSearchQuery('');
+                    }}
+                    className="px-4 py-2 rounded-xl bg-[#0B1F5C] text-white font-bold text-xs hover:bg-[#1E9BF0] transition-colors"
+                  >
+                    Reset All Filters
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* 6B. COMPACT TABLE VIEW (TOGGLEABLE) */}
+          {viewMode === 'table' && (
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-[#0B1F5C] text-white uppercase text-[11px] tracking-wider font-semibold">
+                    <tr>
+                      <th className="py-3.5 px-4">#</th>
+                      <th className="py-3.5 px-4">Service &amp; Photo</th>
+                      <th className="py-3.5 px-4">Category</th>
+                      <th className="py-3.5 px-4">Starting Price</th>
+                      <th className="py-3.5 px-4 text-right">Instant Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {filteredRates.map((svc, idx) => (
+                      <tr key={svc.id} className="hover:bg-slate-50 transition-colors">
+                        <td className="py-3 px-4 font-mono text-slate-400">{idx + 1}</td>
+                        <td className="py-3 px-4">
+                          <div className="flex items-center gap-3">
+                            {svc.image && (
+                              <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-slate-200 bg-slate-100 shadow-xs">
+                                <Image
+                                  src={svc.image}
+                                  alt={svc.name}
+                                  fill
+                                  className="object-cover"
+                                  sizes="56px"
+                                />
+                              </div>
+                            )}
+                            <div>
+                              <span className="font-bold text-slate-900 block">{svc.name}</span>
+                              {svc.description && (
+                                <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                                  {svc.description}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-3 px-4">
+                          <span
+                            className={`inline-block px-2.5 py-1 rounded-md text-[10px] font-bold ${
+                              svc.serviceType === 'plumbing'
+                                ? 'bg-sky-50 text-sky-700 border border-sky-100'
+                                : 'bg-amber-50 text-amber-800 border border-amber-100'
+                            }`}
+                          >
+                            {svc.category}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <span className="font-mono font-bold text-[#0B1F5C] text-sm">
+                            {svc.priceFormatted}
+                          </span>{' '}
+                          <span className="text-[10px] text-slate-400">({svc.unit})</span>
+                        </td>
+                        <td className="py-3 px-4 text-right">
+                          <div className="inline-flex items-center gap-2">
+                            <a
+                              href="tel:8800984286"
+                              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
+                              title="Call 8800984286"
+                            >
+                              <Phone className="w-3.5 h-3.5" />
+                            </a>
+                            <a
+                              href={getWhatsAppEnquiryUrl({
+                                department: svc.serviceType === 'plumbing' ? 'Plumbing' : 'Electrical',
+                                serviceName: svc.name,
+                                price: svc.priceFormatted
+                              })}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1E9BF0] hover:bg-[#1880c7] text-white font-bold text-[11px] transition-colors shadow-xs"
+                            >
+                              <MessageCircle className="w-3 h-3" />
+                              <span>Book</span>
+                            </a>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="p-4 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+                <span>Showing {filteredRates.length} of {all77Services.length} items</span>
+                <span>All prices customer-facing starting rates; materials charged separately.</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 7. VISIT & INSPECTION CHARGES SECTION (8 ITEMS WITH IMAGES) */}
+      <section id="visit-charges" className="max-w-7xl mx-auto px-4 py-16 sm:py-20 space-y-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-[#0B1F5C] text-xs font-bold">
+            <Clock className="w-3.5 h-3.5 text-[#1E9BF0]" />
+            <span>TRANSPARENT CALLOUT FEES</span>
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900">
+            Visit &amp; Inspection Charges
+          </h2>
+          <p className="text-sm text-slate-600">
+            Standardized visit fees for residential and commercial diagnosis across Delhi NCR. Every visit includes professional technical inspection.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {visitAndInspectionCharges.map((visit) => (
+            <div
+              key={visit.id}
+              className="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#1E9BF0]/50 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div>
+                {/* Top Photographic Image */}
+                {visit.image && (
+                  <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
+                    <Image
+                      src={visit.image}
+                      alt={visit.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                      {visit.badge && (
+                        <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#0B1F5C]/90 text-sky-300 backdrop-blur-xs border border-sky-400/30">
+                          {visit.badge}
+                        </span>
+                      )}
+                      <span className="text-sm font-black font-mono px-2.5 py-1 rounded-full bg-white text-[#0B1F5C] shadow-md">
+                        {visit.price}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                <div className="p-5 space-y-2">
+                  <h3 className="font-bold text-base text-slate-900 group-hover:text-[#1E9BF0] transition-colors">
+                    {visit.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {visit.description}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-5 pt-0">
+                {visit.notes && (
+                  <div className="mb-3 text-[11px] font-medium text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-100">
+                    {visit.notes}
+                  </div>
+                )}
+
+                <div className="pt-3 border-t border-slate-100 flex items-center gap-2">
+                  <a
+                    href="tel:8800984286"
+                    className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                    title="Call 8800984286"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                  </a>
+
+                  <a
+                    href={getWhatsAppEnquiryUrl({
+                      department: visit.badge || 'Site Inspection',
+                      serviceName: visit.title,
+                      price: visit.price
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-2.5 rounded-xl bg-[#1E9BF0] hover:bg-[#1880c7] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Book Visit</span>
+                  </a>
+                </div>
               </div>
             </div>
           ))}
         </div>
-      </section>
 
-      {/* 8. INTERACTIVE PROJECT INQUIRY & BOQ DESK */}
-      <section className="bg-slate-900 text-white py-16 sm:py-20 px-4 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold">
-              <HardHat className="w-3.5 h-3.5" />
-              <span>Direct Site Inspection Booking</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-              Ready to Start Your Construction or Renovation?
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Book a certified on-site inspection across Noida, Greater Noida, Ghaziabad, or Delhi. Our site engineers conduct precise laser measurements, inspect MEP conduits, and prepare an itemized BOQ with specified material brands.
-            </p>
-
-            <div className="space-y-3 pt-2 text-xs text-slate-300">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>100% On-Site Inspection Fee Adjusted in Project BOQ</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Direct WhatsApp Lead Dispatch to Supervising Engineer</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Written Warranty Cards on Specialized Workmanship</span>
-              </div>
-            </div>
+        {/* Note on Emergency, Outstation & Inspection Separate Fee Policy */}
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-slate-800 text-xs space-y-3">
+          <div className="font-bold text-amber-900 text-sm flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-amber-600" />
+            <span>Important Terms on Visits, Inspections &amp; Quotations</span>
           </div>
-
-          <div className="lg:col-span-7">
-            <EnquiryForm />
-          </div>
+          <p>
+            <strong>Separate Inspection Charge Policy:</strong> Site inspection charges are independent assessment fees covering professional engineer travel, physical assessment, and diagnostic testing. <strong>Site inspection charges remain separate from work charges and are not automatically deducted from the final repair bill.</strong>
+          </p>
+          <p>
+            <strong>Emergency Breakdown Visit (₹3,000):</strong> This is a paid priority emergency dispatch for urgent water pipe bursts or electrical failure. It does not imply 24/7 round-the-clock availability or a 30-minute arrival guarantee; dispatch depends on technician availability.
+          </p>
+          <p>
+            <strong>Outstation Visit:</strong> Starting from ₹5,000 based on travel distance and duration outside standard Noida, Greater Noida, Ghaziabad, and Delhi NCR zones.
+          </p>
         </div>
       </section>
 
-      {/* 9. ENGINEERING STANDARDS & SAFETY GOVERNANCE */}
-      <section className="bg-slate-100/70 py-16 sm:py-20 px-4 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
-              <Award className="w-4 h-4" />
-              <span>Safety &amp; Compliance Standards</span>
+      {/* 8. WHY CHOOSE MA ENTERPRISES */}
+      <section className="bg-white py-16 sm:py-20 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 space-y-12">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0B1F5C] text-xs font-bold border border-blue-100">
+              <ShieldCheck className="w-4 h-4 text-[#1E9BF0]" />
+              <span>THE MA ENTERPRISES STANDARD</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Why Homeowners &amp; Developers Choose MA Enterprises
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900">
+              Why Homeowners &amp; Businesses Trust Us
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              We reject arbitrary estimation and substandard materials. Every project is engineered following National Building Code (NBC 2016) specifications, high-grade solvent welding, laser level checks, and rigorous quality sign-offs.
+            <p className="text-sm text-slate-600">
+              Honest pricing, certified standards, and zero guesswork. Here is what sets our plumbing and electrical services apart.
             </p>
-
-            <div className="space-y-3 pt-2 text-xs">
-              <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <strong>Itemized BOQ with Specified Brands:</strong> No hidden costs or unverified price escalations during mid-project execution.
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <strong>Laser Alignment &amp; Dynamic Testing:</strong> Zero-hollow tile installation, hydro-tested CPVC conduits, and electronic leakage checks.
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <strong>Strict Delhi NCR Operational Boundaries:</strong> Focused strictly on Noida, Greater Noida, Ghaziabad, and Delhi for rapid same-day response.
-                </div>
-              </div>
-            </div>
           </div>
 
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
-              <HardHat className="w-8 h-8 text-amber-600" />
-              <h4 className="font-bold text-sm text-slate-900">Certified Site Engineers</h4>
-              <p className="text-xs text-slate-600">Daily on-site supervision, structural load calculations, and society permission support.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-blue-100 text-[#0B1F5C] flex items-center justify-center font-bold">
+                <FileText className="w-6 h-6 text-[#1E9BF0]" />
+              </div>
+              <h3 className="font-bold text-base text-slate-900">Standardized 2026 Price List</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Every one of our 48 plumbing and 29 electrical services has fixed starting rates. You get an itemized scope quotation before work starts with no surprise billing.
+              </p>
             </div>
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
-              <ShieldCheck className="w-8 h-8 text-emerald-600" />
-              <h4 className="font-bold text-sm text-slate-900">Written Service Warranty</h4>
-              <p className="text-xs text-slate-600">Manufacturer warranty backing (up to 10 years on select membranes) and 1-year workmanship guarantee.</p>
+
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+                <ShieldCheck className="w-6 h-6 text-emerald-600" />
+              </div>
+              <h3 className="font-bold text-base text-slate-900">Pressure-Tested Engineering</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                All CPVC water supply pipelines undergo hydrostatic pressure testing before concealment. Electrical lines are balanced and grounded to IS 732 safety codes.
+              </p>
             </div>
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
-              <Clock className="w-8 h-8 text-sky-600" />
-              <h4 className="font-bold text-sm text-slate-900">Rapid Inspection Response</h4>
-              <p className="text-xs text-slate-600">Site engineer visit within 2–4 hours across Noida, Gr. Noida, Ghaziabad &amp; Delhi.</p>
+
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                <MapPin className="w-6 h-6 text-amber-600" />
+              </div>
+              <h3 className="font-bold text-base text-slate-900">Local Delhi NCR Presence</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Headquartered in Begampur (Greater Noida) with operational presence in Masuri (Ghaziabad). Rapid response across Noida, Greater Noida, Ghaziabad, and Delhi NCR.
+              </p>
             </div>
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
-              <Layers className="w-8 h-8 text-teal-600" />
-              <h4 className="font-bold text-sm text-slate-900">3D Architectural Planning</h4>
-              <p className="text-xs text-slate-600">Visualise MEP conduit runs, false ceiling lighting, and tile layouts before execution.</p>
+
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-blue-100 text-[#0B1F5C] flex items-center justify-center font-bold">
+                <Clock className="w-6 h-6 text-[#1E9BF0]" />
+              </div>
+              <h3 className="font-bold text-base text-slate-900">Separate Diagnostic Clarity</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Site inspection fees are clearly defined callout fees. This guarantees complete accounting transparency between preliminary diagnosis and actual material/labour bills.
+              </p>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* 9. SERVICE AREAS SECTION */}
+      <section className="bg-[#0B1F5C] text-white py-16 px-4">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold border border-white/15">
+              SERVICE COVERAGE
+            </span>
+            <h2 className="text-3xl font-black">Serving the Delhi NCR Corridor</h2>
+            <p className="text-xs sm:text-sm text-slate-300">
+              Prompt response and certified technicians across 4 key regional zones.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {locationsData.map((loc) => (
+              <div
+                key={loc.slug}
+                className="bg-white/10 rounded-2xl p-6 border border-white/15 space-y-3"
+              >
+                <div className="flex items-center gap-2 text-sky-400">
+                  <MapPin className="w-5 h-5" />
+                  <h3 className="font-bold text-lg text-white">{loc.city}</h3>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  {loc.featuredAreas.slice(0, 3).join(', ')} &amp; surrounding areas.
+                </p>
+                <Link
+                  href={`/locations/${loc.slug}`}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-sky-300 hover:text-white pt-2"
+                >
+                  <span>Explore {loc.city} Coverage</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. ENQUIRY & QUOTE FORM */}
+      <section id="quote-form" className="max-w-5xl mx-auto px-4 py-16 sm:py-20">
+        <EnquiryForm />
       </section>
     </div>
   );

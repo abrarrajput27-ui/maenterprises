@@ -1,7 +1,23 @@
-# Local Netlify folder
-.netlify
-
+# Dependencies
 node_modules/
 app-next/node_modules/
+
+# Next.js build and export outputs
 app-next/.next/
+app-next/out/
 app-next/*.tsbuildinfo
+.next/
+out/
+
+# Netlify local files
+.netlify/
+
+# Environment files
+.env*.local
+.env
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

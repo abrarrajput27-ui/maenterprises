@@ -11,7 +11,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
       starting: '₹1,499 onwards',
       labour: '₹1,499 – ₹2,499 per bathroom',
       turnkey: '₹7,999 – ₹18,500 (Sanitaryware + Fitting)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '1 Year Leakage & Seepage Guarantee'
     },
     specs: {
@@ -31,7 +31,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
       starting: '₹499 onwards',
       labour: '₹499 – ₹899 per basin fixture',
       turnkey: '₹1,800 – ₹3,500 (Vanity Cabinet + Basin)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '6 Months Free Maintenance Guarantee'
     },
     specs: {
@@ -51,7 +51,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
       starting: '₹399 onwards',
       labour: '₹399 – ₹699 per toilet',
       turnkey: '₹1,199 – ₹1,800 (Concealed Cistern Installation)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '6 Months Free Maintenance Guarantee'
     },
     specs: {
@@ -71,7 +71,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
       starting: '₹699 onwards',
       labour: '₹699 – ₹1,299 per unit',
       turnkey: '₹1,499 – ₹2,499 (Multi-Jet Shower Panel)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '1 Year Pressure & Alignment Warranty'
     },
     specs: {
@@ -91,7 +91,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
       starting: '₹1,999 onwards',
       labour: '₹1,999 – ₹3,500 per tub',
       turnkey: '₹3,999 – ₹7,500 (Jacuzzi Jet Plumbing & Motor)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '1 Year Water-Tight & Pressure Guarantee'
     },
     specs: {
@@ -111,7 +111,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
       starting: '₹499 onwards',
       labour: '₹499 – ₹899 per sink',
       turnkey: '₹1,199 – ₹1,800 (Double Bowl Sink + Faucets)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '6 Months Anti-Clog & Leak Guarantee'
     },
     specs: {
@@ -131,7 +131,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
       starting: '₹25 / Rft',
       labour: '₹25 – ₹45 per Running Foot (Rft)',
       turnkey: '₹75 – ₹130 per Rft (Class 1 SDR-11 CPVC)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '5 Years Concealed Piping Guarantee'
     },
     specs: {
@@ -145,7 +145,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
     id: 8,
     title: 'Overhead Water Storage Tank & Automation Piping',
     tag: 'Water Tanks & Solar',
-    img: '/assets/hd-solar-hotwater.jpg',
+    img: '/assets/hd-water-tank.jpg',
     desc: 'Rooftop water storage tank installations (500L to 5,000L multi-layer anti-bacterial tanks). Construction of heavy steel base frames, equalized balance headers for multiple tanks, non-siphon air vents, wash-out scour drains, and automatic magnetic float sensor pump cut-off switches.',
     pricing: {
       starting: '₹1,199 onwards',
@@ -185,13 +185,13 @@ export const plumbingServicesData: PlumbingSubService[] = [
     id: 10,
     title: 'Concealed Pipe Leakage Detection & Seepage Repair',
     tag: 'Leak Detection',
-    img: '/assets/hd-pipe-repair.jpg',
+    img: '/assets/hd-leak-repair.jpg',
     desc: 'Scientific, non-destructive leak investigation using acoustic electro-acoustic listening mics and pressure decay tests. Pinpoints the exact tile cavity or wall shaft where water is escaping, with surgical tile removal, splice pipe fitting replacement, and water-tight sealing.',
     pricing: {
       starting: '₹699 onwards',
       labour: '₹699 – ₹1,499 per leak point',
       turnkey: '₹1,800 – ₹3,500 (Major Line Rerouting)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '100% Seepage-Free Money-Back Guarantee'
     },
     specs: {
@@ -211,7 +211,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
       starting: '₹499 onwards',
       labour: '₹499 – ₹799 per indoor fixture',
       turnkey: '₹999 – ₹1,999 (Main Sewer Line / Chamber Jetting)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '30 Days Free Re-Visit Guarantee'
     },
     specs: {
@@ -251,7 +251,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
       starting: '₹1,899 onwards',
       labour: '₹1,899 – ₹3,200 per pump setup',
       turnkey: '₹14,500 – ₹38,000 (Submersible Pump + Panel)',
-      visit: '₹199 (100% Adjusted in bill)',
+      visit: '₹1,500 (Plumbing Site Inspection — Separate Fee)',
       warranty: '1 Year On-Site Service Warranty'
     },
     specs: {
@@ -265,7 +265,7 @@ export const plumbingServicesData: PlumbingSubService[] = [
     id: 14,
     title: 'High-Rise Building Shaft Plumbing & Stacks',
     tag: 'Vertical Shaft Stacks',
-    img: '/assets/hero-plumber-hd.jpg',
+    img: '/assets/hd-building-plumbing.jpg',
     desc: 'Turnkey subcontracting for high-rise residential townships and commercial towers. Vertical soil, waste, vent, and rainwater shafts, heavy-duty acoustic pipe clamps, expansion loops, floor-wise core-cut sleeves, and pressure test signoffs.',
     pricing: {
       starting: '₹18 / sq.ft',
