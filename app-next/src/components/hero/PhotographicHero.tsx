@@ -42,13 +42,13 @@ export default function PhotographicHero() {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-sky-300 text-xs font-bold tracking-wide backdrop-blur-md">
             <ShieldCheck className="w-4 h-4 text-sky-400" />
             <span className="uppercase tracking-wider text-[11px]">
-              CERTIFIED PLUMBING &amp; ELECTRICAL SERVICES • DELHI NCR
+              CERTIFIED PLUMBING &amp; CIVIL SERVICES • DELHI NCR
             </span>
           </div>
 
           {/* Primary Hero H1 Heading */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12]">
-            Expert Plumbing &amp; Electrical Solutions Across{' '}
+            Expert Plumbing &amp; Civil Solutions Across{' '}
             <span className="text-[#1E9BF0]">
               Delhi NCR
             </span>
@@ -56,7 +56,7 @@ export default function PhotographicHero() {
 
           {/* Hero Subtitle */}
           <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl font-normal drop-shadow-sm">
-            Noida, Greater Noida, Ghaziabad &amp; Delhi NCR. Transparent customer price lists for 2026, certified technicians, pressure-tested piping, modular electrical wiring, and complete flat packages.
+            Noida, Greater Noida, Ghaziabad &amp; Delhi NCR. Transparent customer price lists for 2026, certified technicians, pressure-tested piping, sewer &amp; drain lines, and complete flat packages.
           </p>
 
           {/* Key Quick Badges */}
@@ -67,7 +67,7 @@ export default function PhotographicHero() {
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>29 Electrical Services</span>
+              <span>Civil &amp; Sewer Works</span>
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -79,7 +79,7 @@ export default function PhotographicHero() {
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <a
               href={getWhatsAppEnquiryUrl({
-                department: 'Plumbing & Electrical',
+                department: 'Plumbing & Civil',
                 serviceName: 'General Site Consultation & Estimate'
               })}
               target="_blank"
@@ -133,23 +133,23 @@ export default function PhotographicHero() {
           </Link>
 
           <Link
-            href="/electrical"
+            href="/#contractor-showcase"
             className="block p-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md transition-all hover:scale-[1.02] group"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-3 rounded-xl bg-amber-500/20 text-amber-300">
-                  <Zap className="w-6 h-6" />
+                  <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div>
                   <h3 className="font-bold text-base text-white group-hover:text-amber-300 transition-colors">
-                    Electrical Services
+                    Civil &amp; Pipeline Works
                   </h3>
-                  <p className="text-xs text-slate-300">29 Services from 2026 Price List</p>
+                  <p className="text-xs text-slate-300">Sewer, Drain, Chambers &amp; Water Lines</p>
                 </div>
               </div>
               <span className="text-xs font-mono text-amber-300 font-bold bg-amber-500/20 px-2 py-1 rounded">
-                From ₹150
+                2026 Rates
               </span>
             </div>
           </Link>
@@ -160,7 +160,7 @@ export default function PhotographicHero() {
               <span>Emergency Breakdown Visits</span>
             </div>
             <p className="text-[11px] text-amber-100/80">
-              ₹3,000 paid emergency visit fee for critical water burst or power breakdown dispatch.
+              ₹3,000 paid emergency visit fee for critical water pipe burst or severe plumbing breakdown dispatch.
             </p>
           </div>
         </div>

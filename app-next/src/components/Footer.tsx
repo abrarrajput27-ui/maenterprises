@@ -26,7 +26,7 @@ export default function Footer() {
     url: 'https://maenterprises.in',
     logo: 'https://maenterprises.in/assets/logo-wide-header.jpg',
     image: 'https://maenterprises.in/assets/hero-plumber-hd.jpg',
-    description: 'Professional plumbing and certified electrical contracting services across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
+    description: 'Professional plumbing engineering and civil contracting services across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Begampur',
@@ -82,7 +82,7 @@ export default function Footer() {
               <span>Official 2026 Customer Price List</span>
             </span>
             <h3 className="text-xl md:text-2xl font-black text-white">
-              Need Reliable Plumbing or Electrical Work in Delhi NCR?
+              Need Reliable Plumbing &amp; Civil Work in Delhi NCR?
             </h3>
             <p className="text-xs md:text-sm text-slate-300 mt-1 max-w-xl">
               Transparent starting rates, verified technicians, and prompt service across Noida, Greater Noida & Ghaziabad.
@@ -100,7 +100,7 @@ export default function Footer() {
 
             <a
               href={getWhatsAppEnquiryUrl({
-                department: 'Plumbing & Electrical',
+                department: 'Plumbing & Civil',
                 serviceName: 'General Consultation & Rate Inquiry'
               })}
               target="_blank"
@@ -136,7 +136,7 @@ export default function Footer() {
           </div>
 
           <p className="text-xs text-slate-400 leading-relaxed">
-            Delivering high-standard sanitary installations, pipeline networks, sewer lines, RCC chambers, and certified electrical contracting across residential apartments and commercial properties.
+            Delivering high-standard sanitary installations, pipeline networks, sewer lines, RCC chambers, and water supply contracting across residential apartments and commercial properties.
           </p>
 
           <div className="space-y-2 text-xs text-slate-300 pt-2">
@@ -207,41 +207,41 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 3: Electrical Services (29 items) */}
+        {/* Col 3: Civil & Contractor Services */}
         <div>
           <h4 className="text-white font-bold text-sm mb-4 flex items-center gap-1.5 border-b border-blue-900/60 pb-2">
-            <Zap className="w-4 h-4 text-amber-400" />
-            <span>Electrical Categories</span>
+            <MapPin className="w-4 h-4 text-amber-400" />
+            <span>Civil &amp; Pipeline Works</span>
           </h4>
           <ul className="space-y-2 text-xs">
             <li>
-              <Link href="/electrical" className="hover:text-white transition-colors flex items-center justify-between">
-                <span>Point & Appliance Laying</span>
-                <span className="text-[10px] text-amber-400 font-mono">10 items</span>
+              <Link href="/#contractor-showcase" className="hover:text-white transition-colors flex items-center justify-between">
+                <span>Plumbing Point Work</span>
+                <span className="text-[10px] text-amber-400 font-mono">₹700–1,200</span>
               </Link>
             </li>
             <li>
-              <Link href="/electrical" className="hover:text-white transition-colors flex items-center justify-between">
-                <span>Modular Switches & DB</span>
-                <span className="text-[10px] text-amber-400 font-mono">7 items</span>
+              <Link href="/#contractor-showcase" className="hover:text-white transition-colors flex items-center justify-between">
+                <span>Sewer &amp; Drain Line</span>
+                <span className="text-[10px] text-amber-400 font-mono">₹350–650/m</span>
               </Link>
             </li>
             <li>
-              <Link href="/electrical" className="hover:text-white transition-colors flex items-center justify-between">
-                <span>Lighting, Chandeliers & Fans</span>
-                <span className="text-[10px] text-amber-400 font-mono">7 items</span>
+              <Link href="/#contractor-showcase" className="hover:text-white transition-colors flex items-center justify-between">
+                <span>Water Pipeline Work</span>
+                <span className="text-[10px] text-amber-400 font-mono">₹250–450/m</span>
               </Link>
             </li>
             <li>
-              <Link href="/electrical" className="hover:text-white transition-colors flex items-center justify-between">
-                <span>Conduit, Cables & Earthing</span>
-                <span className="text-[10px] text-amber-400 font-mono">5 items</span>
+              <Link href="/#contractor-showcase" className="hover:text-white transition-colors flex items-center justify-between">
+                <span>Brick &amp; RCC Chambers</span>
+                <span className="text-[10px] text-amber-400 font-mono">₹5,000+</span>
               </Link>
             </li>
             <li>
-              <Link href="/electrical" className="hover:text-white transition-colors flex items-center justify-between font-semibold text-amber-300">
-                <span>Complete Flat Wiring</span>
-                <span className="text-[10px] font-mono">Quotation</span>
+              <Link href="/plumbing" className="hover:text-white transition-colors flex items-center justify-between font-semibold text-sky-300">
+                <span>Complete Flat Plumbing</span>
+                <span className="text-[10px] font-mono">Packages</span>
               </Link>
             </li>
           </ul>
@@ -263,8 +263,6 @@ export default function Footer() {
               <ul className="space-y-1 text-slate-400">
                 <li>• Normal Site Visit: <span className="text-white font-mono">₹1,000</span></li>
                 <li>• Plumbing Site Inspection: <span className="text-white font-mono">₹1,500</span></li>
-                <li>• Electrical Site Inspection: <span className="text-white font-mono">₹1,500</span></li>
-                <li>• Plumbing + Electrical: <span className="text-white font-mono">₹2,500</span></li>
                 <li>• Leakage Inspection: <span className="text-white font-mono">₹2,000</span></li>
                 <li>• Emergency Visit (Paid Priority): <span className="text-amber-400 font-mono">₹3,000</span></li>
                 <li>• Detailed Inspection + Estimate: <span className="text-white font-mono">₹3,500</span></li>
@@ -281,7 +279,7 @@ export default function Footer() {
       {/* Bottom Copyright and Legal Bar */}
       <div className="border-t border-blue-900/40 bg-[#040C24] py-6 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 MA Enterprises. All rights reserved. Professional Plumbing & Electrical Engineering.</p>
+          <p>© 2026 MA Enterprises. All rights reserved. Professional Plumbing &amp; Civil Engineering.</p>
           <div className="flex items-center gap-4">
             <Link href="/about" className="hover:text-slate-300 transition-colors">About</Link>
             <span>•</span>

@@ -18,16 +18,16 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Us | Professional Plumbing & Electrical Services in Delhi NCR',
+  title: 'About Us | Professional Plumbing & Civil Services in Delhi NCR',
   description:
-    'Learn about MA Enterprises, premier plumbing engineering and certified electrical contracting specialists based in Begampur, Greater Noida, serving Noida, Ghaziabad, and Delhi NCR.',
+    'Learn about MA Enterprises, premier plumbing engineering and civil pipeline contracting specialists based in Begampur, Greater Noida, serving Noida, Ghaziabad, and Delhi NCR.',
   alternates: {
     canonical: 'https://maenterprises.in/about',
   },
   openGraph: {
-    title: 'About MA Enterprises | Plumbing & Electrical Specialists',
+    title: 'About MA Enterprises | Plumbing & Civil Specialists',
     description:
-      'Premier commercial and residential plumbing and electrical contracting across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
+      'Premier commercial and residential plumbing and civil pipeline contracting across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
     url: 'https://maenterprises.in/about',
     siteName: 'MA Enterprises',
     images: [
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
         url: '/assets/hero-plumber-hd.jpg',
         width: 1200,
         height: 800,
-        alt: 'MA Enterprises Plumbing & Electrical Engineering',
+        alt: 'MA Enterprises Plumbing & Civil Engineering',
       },
     ],
     type: 'website',
@@ -53,7 +53,7 @@ export default function AboutPage() {
     logo: 'https://maenterprises.in/assets/ma-enterprises-round-logo.png',
     image: 'https://maenterprises.in/assets/hero-plumber-hd.jpg',
     description:
-      'Professional plumbing and certified electrical contracting services across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
+      'Professional plumbing and civil contracting services across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Begampur',
@@ -88,7 +88,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/assets/hero-plumber-hd.jpg"
-            alt="MA Enterprises Plumbing & Electrical Engineering"
+            alt="MA Enterprises Plumbing & Civil Engineering"
             fill
             priority
             sizes="100vw"
@@ -105,12 +105,12 @@ export default function AboutPage() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-              Specialized Plumbing &amp; Electrical Engineering for{' '}
+              Specialized Plumbing &amp; Civil Engineering for{' '}
               <span className="text-[#1E9BF0]">Delhi NCR</span>
             </h1>
 
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl font-normal">
-              Based in Begampur, Greater Noida, and operating across Noida, Greater Noida, Ghaziabad, and Delhi NCR. We provide standardized, certified plumbing and electrical contracting with transparent 2026 customer price lists.
+              Based in Begampur, Greater Noida, and operating across Noida, Greater Noida, Ghaziabad, and Delhi NCR. We provide standardized, certified plumbing and civil pipeline contracting with transparent 2026 customer price lists.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2 text-xs">
@@ -136,19 +136,19 @@ export default function AboutPage() {
               Our Operating Standards
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              Eliminating Uncertainty From Home Plumbing &amp; Electrical Work
+              Eliminating Uncertainty From Home Plumbing &amp; Civil Work
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Plumbing and electrical repairs across Delhi NCR are frequently plagued by unpredictable pricing, low-grade fittings, and lack of technical diagnosis. MA Enterprises was formed to establish a professional benchmark.
+              Plumbing and pipeline repairs across Delhi NCR are frequently plagued by unpredictable pricing, low-grade fittings, and lack of technical diagnosis. MA Enterprises was formed to establish a professional benchmark.
             </p>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Whether you are executing complete concealed CPVC bathroom plumbing, installing wall-hung commodes, upgrading an apartment distribution board (DB), or balancing electrical appliance loads, our work is backed by published 2026 rates, pressure testing, and certified technical procedures.
+              Whether you are executing complete concealed CPVC bathroom plumbing, installing wall-hung commodes, laying external sewer lines, or constructing RCC inspection chambers, our work is backed by published 2026 rates, pressure testing, and certified technical procedures.
             </p>
 
             <div className="space-y-2.5 pt-2 text-xs text-slate-700">
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span><strong>No Hidden Price Hikes:</strong> All 77 services (48 plumbing, 29 electrical) have clear starting rates from the 2026 price list.</span>
+                <span><strong>No Hidden Price Hikes:</strong> All 48+ plumbing and civil services have clear starting rates from the 2026 price list.</span>
               </div>
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -156,7 +156,7 @@ export default function AboutPage() {
               </div>
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span><strong>Rigorous Safety Compliance:</strong> Plumbing adheres to NBC 2016 guidelines; electrical circuits comply with IS 732 safety earthing standards.</span>
+                <span><strong>Rigorous Safety Compliance:</strong> Plumbing and sanitary drainage installations strictly adhere to NBC 2016 engineering guidelines.</span>
               </div>
             </div>
           </div>
@@ -168,9 +168,9 @@ export default function AboutPage() {
               <p className="text-xs text-slate-500">From tap diverters to full 2/3/4 BHK concealed piping packages.</p>
             </div>
             <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
-              <div className="text-3xl font-black text-amber-500">29</div>
-              <h3 className="font-bold text-sm text-slate-900">Electrical Services</h3>
-              <p className="text-xs text-slate-500">Point wiring, modular switchboards, MCB/DB boxes, and chandeliers.</p>
+              <div className="text-3xl font-black text-amber-500">6+</div>
+              <h3 className="font-bold text-sm text-slate-900">Civil &amp; Sewer Works</h3>
+              <p className="text-xs text-slate-500">Sewer lines, drain lines, water mains, brick &amp; RCC inspection chambers.</p>
             </div>
             <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
               <div className="text-3xl font-black text-[#0B1F5C]">8</div>
@@ -214,10 +214,10 @@ export default function AboutPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <Zap className="w-7 h-7 text-amber-500" />
-              <h3 className="font-bold text-sm text-slate-900">Circuit Safety</h3>
+              <ShieldCheck className="w-7 h-7 text-amber-500" />
+              <h3 className="font-bold text-sm text-slate-900">Civil &amp; Sewer Integrity</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Heavy appliances (ACs, geysers) get dedicated wire gauges and MCB protection to avoid electrical overload and fire hazards.
+                External sewer lines, drain trenches, and brick/RCC chambers are graded and waterproof-rendered for long-term structural life.
               </p>
             </div>
 
@@ -235,7 +235,7 @@ export default function AboutPage() {
         <section className="bg-gradient-to-r from-[#0B1F5C] via-[#0D2469] to-[#0B1F5C] text-white p-8 sm:p-10 rounded-3xl border border-blue-900/60 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-1.5 text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-black text-white">
-              Need a Qualified Plumber or Electrician?
+              Need a Qualified Plumber or Civil Contractor?
             </h3>
             <p className="text-xs sm:text-sm text-slate-300">
               Speak directly with our technical team or book an inspection visit anywhere across Noida, Greater Noida, Ghaziabad, or Delhi NCR.
@@ -253,7 +253,7 @@ export default function AboutPage() {
             <a
               href={getWhatsAppEnquiryUrl({
                 department: 'General Enquiry',
-                serviceName: 'Plumbing & Electrical Consultation'
+                serviceName: 'Plumbing & Civil Consultation'
               })}
               target="_blank"
               rel="noopener noreferrer"

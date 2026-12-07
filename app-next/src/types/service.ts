@@ -1,6 +1,5 @@
 export type ServiceCategoryId =
   | 'plumbing'
-  | 'electrical'
   | 'tile-installation'
   | 'painting'
   | 'interior-design'
@@ -61,7 +60,7 @@ export interface SingleRateItem {
   id: string;
   name: string;
   category: string;
-  serviceType: 'plumbing' | 'electrical';
+  serviceType: 'plumbing';
   startingPrice: number;
   priceFormatted: string;
   unit: string;

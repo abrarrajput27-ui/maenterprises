@@ -48,51 +48,5 @@ export const servicesData: ServiceItem[] = [
         answer: 'Yes, emergency visits are available at ₹3,000 as a paid priority visit type for urgent pipeline leaks or water supply disruptions.'
       }
     ]
-  },
-  {
-    id: 'electrical',
-    number: 2,
-    slug: 'electrical-contractor',
-    title: 'Electrical Contracting & Installations',
-    categoryTag: 'Electrical Services',
-    heroImage: '/assets/electrical-panels.jpg',
-    shortDesc: 'Certified electrical contractors in Noida, Greater Noida, Ghaziabad & Delhi NCR. Modular switch fitting, distribution boards (DB), appliance points, LED lighting, and safety earthing.',
-    fullDesc: 'Expert residential and commercial electrical work adhering strictly to Indian Standards (IS 732). Services encompass full house point installations, heavy appliance lines (AC, geyser), modular switchboard dressing, MCB distribution board installation, chemical earthing pits, and diagnostic circuit testing.',
-    pricing: {
-      startingPrice: '₹1,500 (Electrical Inspection) / ₹150 (Switch Fitting)',
-      labourRate: 'Standardized point rates starting from ₹1,000 to ₹2,500',
-      turnkeyRate: 'Complete flat wiring packages available via site inspection and scope quotation',
-      inspectionVisit: '₹1,500 Electrical Site Inspection Visit (Separate from work bill)',
-      warranty: '1 Year Workmanship & Electrical Safety Guarantee',
-      priceNotes: 'Prices are suggested customer-facing starting rates from the official 2026 Price List. Wire, switches, plates, MCBs, DB, and fixtures charged separately unless included in written quotation.'
-    },
-    features: [
-      '29 Itemized Certified Electrical Services from 2026 Price List',
-      'Appliance Point Laying (AC ₹2,500, Geyser ₹2,200, 16A Power ₹1,800)',
-      'Modular Switchboards, MCB & Distribution Board (DB) Installation',
-      'Decorative Lighting, Chandeliers, Panel Lights & Ceiling Fans',
-      'Conduit Pipe Work (₹80/ft) & Electrical Cable Laying (₹100/ft)'
-    ],
-    supportedBrands: ['Havells', 'Polycab', 'Schneider Electric', 'Legrand', 'Anchor by Panasonic', 'Philips'],
-    workIncluded: [
-      'Light, fan, 6A, 16A, AC, and geyser point installation',
-      'Modular switch replacement, complete switchboard assembly, and MCB installation',
-      'LED panel light, chandelier, exhaust fan, and decorative ceiling light installation',
-      'Conduit pipe routing, heavy cable laying, earthing systems, and testing'
-    ],
-    faqs: [
-      {
-        question: 'Do you provide complete flat rewiring in Noida & Greater Noida?',
-        answer: 'Yes, we execute complete flat electrical wiring based on site inspection, point counting, and an itemized scope quotation.'
-      },
-      {
-        question: 'Are switches and wires included in point installation rates?',
-        answer: 'Starting rates cover professional labour and installation. Electrical wires, modular plates, switches, and fixtures are charged separately based on client brand choice (Havells, Polycab, Legrand, etc.).'
-      },
-      {
-        question: 'What is the charge for an electrical inspection visit?',
-        answer: 'Our electrical site inspection visit is ₹1,500 (or ₹1,000 for a normal site visit), which includes technician arrival, diagnostic safety assessment, and spot scope estimation. Inspection charges remain separate from the actual work bill.'
-      }
-    ]
   }
 ];

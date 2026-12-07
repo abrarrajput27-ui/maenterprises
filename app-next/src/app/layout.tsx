@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     "interior designer in Delhi NCR",
     "tile installation services",
     "painting contractor Noida",
-    "electrical contractor Greater Noida",
     "plumbing services Delhi NCR",
     "false ceiling contractor",
     "waterproofing services Noida",

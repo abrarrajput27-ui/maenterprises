@@ -18,22 +18,6 @@ export const visitAndInspectionCharges: VisitChargeItem[] = [
     image: '/assets/hd-pressure-test.jpg'
   },
   {
-    id: 'visit-electrical',
-    title: 'Electrical Site Inspection',
-    price: '₹1,500',
-    description: 'Certified electrical assessment, distribution board (DB) inspection, wiring health check, and circuit load evaluation.',
-    badge: 'Electrical',
-    image: '/assets/electrician-service-hd.jpg'
-  },
-  {
-    id: 'visit-combined',
-    title: 'Plumbing + Electrical Inspection',
-    price: '₹2,500',
-    description: 'Comprehensive dual-specialization inspection covering full MEP diagnostics for homes, apartments, villas, or commercial units.',
-    badge: 'Dual Specialization',
-    image: '/assets/about-building-hd.jpg'
-  },
-  {
     id: 'visit-leakage',
     title: 'Leakage Inspection',
     price: '₹2,000',
@@ -45,9 +29,9 @@ export const visitAndInspectionCharges: VisitChargeItem[] = [
     id: 'visit-emergency',
     title: 'Emergency Visit',
     price: '₹3,000',
-    description: 'Paid priority breakdown response for critical water pipe bursts or electrical failure. (Paid visit type; subject to technician dispatch availability).',
+    description: 'Paid priority breakdown response for critical water pipe bursts or severe plumbing failures. (Paid visit type; subject to technician dispatch availability).',
     badge: 'Priority Dispatch',
-    image: '/assets/electrical-breaker-box.jpg',
+    image: '/assets/hd-pipe-repair.jpg',
     notes: 'Paid priority visit type. Does not imply 24/7 or guaranteed response time.'
   },
   {
@@ -194,13 +178,6 @@ export const contractorCoreServices = [
     rate: '₹250 – 450 / Meter',
     image: '/assets/contractor-water-pipeline.jpg',
     desc: 'External trench water pipelines, pump room rising mains, overhead tank supply and booster pressure lines.'
-  },
-  {
-    id: 'core-electrical',
-    title: 'Electrical Work',
-    rate: '₹150 – 1,800 / Point',
-    image: '/assets/contractor-electrical-work.jpg',
-    desc: 'Certified conduit copper wiring, modular switchboards, MCB distribution board installation and earthing.'
   }
 ];
 
@@ -445,7 +422,7 @@ export const all77Services: SingleRateItem[] = [
     priceFormatted: '₹3,000',
     unit: 'starting price',
     description: 'Mounting wall-hung toilet pan on concealed chair bracket, waste pipe gasket fitting, and weight-bearing torque check.',
-    image: '/assets/hd-toilet-flush.jpg'
+    image: '/assets/wall-hung-wc-installation.jpg'
   },
   {
     id: 'plumb-indian-wc',
@@ -809,327 +786,7 @@ export const all77Services: SingleRateItem[] = [
     unit: 'starting price',
     description: 'Complete luxury 4 BHK plumbing contracting: 4 bathrooms, powder room, kitchen, servant toilet, and dual terrace lines.',
     image: '/assets/hd-labour-material.jpg'
-  },
-  {
-    id: 'elec-light-point',
-    name: 'Light Point Installation',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 1500,
-    priceFormatted: '₹1,500',
-    unit: 'starting price',
-    description: 'Ceiling or wall light point wiring using 1.5 sq mm copper wire in concealed PVC conduit with modular switch termination.',
-    image: '/assets/electrician-service-hd.jpg'
-  },
-  {
-    id: 'elec-fan-point',
-    name: 'Fan Point Installation',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 1600,
-    priceFormatted: '₹1,600',
-    unit: 'starting price',
-    description: 'Ceiling fan point wiring including fan box anchor hookup, step regulator wiring, and safety earthing.',
-    image: '/assets/electrician-service-hd.jpg'
-  },
-  {
-    id: 'elec-6a-socket',
-    name: '6A Socket Point',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 1300,
-    priceFormatted: '₹1,300',
-    unit: 'starting price',
-    description: 'Standard 6 Ampere convenient socket point wiring for mobile chargers, table lamps, and entertainment units.',
-    image: '/assets/electrical-switch-lighting.jpg'
-  },
-  {
-    id: 'elec-16a-power-socket',
-    name: '16A Power Socket Point',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 1800,
-    priceFormatted: '₹1,800',
-    unit: 'starting price',
-    description: 'Heavy-duty 16A power socket wiring with 2.5 sq mm / 4.0 sq mm copper wire for microwaves, heaters, and irons.',
-    image: '/assets/electrical-switch-lighting.jpg'
-  },
-  {
-    id: 'elec-ac-point',
-    name: 'AC Point Installation',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 2500,
-    priceFormatted: '₹2,500',
-    unit: 'starting price',
-    description: 'Dedicated split/window AC point with 4.0 sq mm FRLS copper wire, 25A modular starter switch, and direct MCB run.',
-    image: '/assets/electrical-wiring-hd.jpg'
-  },
-  {
-    id: 'elec-geyser-point',
-    name: 'Geyser Point Installation',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 2200,
-    priceFormatted: '₹2,200',
-    unit: 'starting price',
-    description: 'Dedicated water heater power circuit with moisture-proof 16A/25A switch-socket and independent earth wire return.',
-    image: '/assets/electrical-wiring-hd.jpg'
-  },
-  {
-    id: 'elec-exhaust-point',
-    name: 'Exhaust Fan Point',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 1500,
-    priceFormatted: '₹1,500',
-    unit: 'starting price',
-    description: 'Kitchen or bathroom exhaust fan electrical point wiring connected to switchboard with proper louvre clearance.',
-    image: '/assets/electrician-service-hd.jpg'
-  },
-  {
-    id: 'elec-tv-point',
-    name: 'TV Point',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 1400,
-    priceFormatted: '₹1,400',
-    unit: 'starting price',
-    description: 'Concealed coaxial RG6 / HDMI cable conduit routing and 6A power supply socket behind wall-mounted LED TV.',
-    image: '/assets/electrician-service-hd.jpg'
-  },
-  {
-    id: 'elec-door-bell-point',
-    name: 'Door Bell Point',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 1000,
-    priceFormatted: '₹1,000',
-    unit: 'starting price',
-    description: 'Main entrance bell push button wiring to internal chime bell location with 1.0 sq mm copper wire.',
-    image: '/assets/electrician-service-hd.jpg'
-  },
-  {
-    id: 'elec-twoway-switch-point',
-    name: 'Two-Way Switch Point',
-    category: 'Point & Appliance Installation',
-    serviceType: 'electrical',
-    startingPrice: 1800,
-    priceFormatted: '₹1,800',
-    unit: 'starting price',
-    description: 'Staircase or bedside dual-control 2-way switch circuit wiring allowing light control from two independent positions.',
-    image: '/assets/electrical-switch-lighting.jpg'
-  },
-  {
-    id: 'elec-modular-switch-fitting',
-    name: 'Modular Switch Replacement / Fitting',
-    category: 'Modular Switches & Distribution Board',
-    serviceType: 'electrical',
-    startingPrice: 150,
-    priceFormatted: '₹150',
-    unit: 'starting price',
-    description: 'Safe replacement and terminal tightening of modular 6A/16A switch mechanism onto existing plate grid.',
-    image: '/assets/electrical-switch-lighting.jpg'
-  },
-  {
-    id: 'elec-modular-socket-fitting',
-    name: 'Modular Socket Fitting',
-    category: 'Modular Switches & Distribution Board',
-    serviceType: 'electrical',
-    startingPrice: 200,
-    priceFormatted: '₹200',
-    unit: 'starting price',
-    description: 'Installation and phase-neutral-earth polarity verification of 6A/16A child-shuttered modular socket.',
-    image: '/assets/electrical-switch-lighting.jpg'
-  },
-  {
-    id: 'elec-switch-board-fitting',
-    name: 'Complete Switch Board Fitting',
-    category: 'Modular Switches & Distribution Board',
-    serviceType: 'electrical',
-    startingPrice: 1800,
-    priceFormatted: '₹1,800',
-    unit: 'starting price',
-    description: 'Complete assembly of 4-module to 12-module board including base plate, switches, regulators, and click-on cover plate.',
-    image: '/assets/electrical-switch-lighting.jpg'
-  },
-  {
-    id: 'elec-main-switch-install',
-    name: 'Main Switch Installation',
-    category: 'Modular Switches & Distribution Board',
-    serviceType: 'electrical',
-    startingPrice: 1500,
-    priceFormatted: '₹1,500',
-    unit: 'starting price',
-    description: 'Heavy-duty 32A/63A double-pole or 4-pole main isolator switch mounting and meter-inlet cable termination.',
-    image: '/assets/electrical-breaker-box.jpg'
-  },
-  {
-    id: 'elec-mcb-install',
-    name: 'MCB Installation',
-    category: 'Modular Switches & Distribution Board',
-    serviceType: 'electrical',
-    startingPrice: 500,
-    priceFormatted: '₹500',
-    unit: 'starting price',
-    description: 'Single-pole (SP) or double-pole (DP) miniature circuit breaker mounting on DIN-rail with calibrated overload rating.',
-    image: '/assets/electrical-breaker-box.jpg'
-  },
-  {
-    id: 'elec-db-install',
-    name: 'Distribution Board (DB) Installation',
-    category: 'Modular Switches & Distribution Board',
-    serviceType: 'electrical',
-    startingPrice: 4000,
-    priceFormatted: '₹4,000',
-    unit: 'starting price',
-    description: 'Concealed or surface mounting of 4-way to 12-way double-door distribution enclosure with earth busbar grounding.',
-    image: '/assets/electrical-panels.jpg'
-  },
-  {
-    id: 'elec-db-wiring-work',
-    name: 'DB Wiring Work',
-    category: 'Modular Switches & Distribution Board',
-    serviceType: 'electrical',
-    startingPrice: 2500,
-    priceFormatted: '₹2,500',
-    unit: 'starting price',
-    description: 'Complete circuit segregation, comb busbar dressing, neutral link wiring, and circuit labeling inside DB.',
-    image: '/assets/electrical-breaker-box.jpg'
-  },
-  {
-    id: 'elec-led-panel-install',
-    name: 'LED / Panel Light Installation',
-    category: 'Lighting & Special Installation',
-    serviceType: 'electrical',
-    startingPrice: 350,
-    priceFormatted: '₹350',
-    unit: 'starting price',
-    description: 'Recessed false ceiling spring clamp mounting or surface circular/square LED panel light fitting with driver connection.',
-    image: '/assets/false-ceiling-lighting.jpg'
-  },
-  {
-    id: 'elec-ceiling-fan-install',
-    name: 'Ceiling Fan Installation',
-    category: 'Lighting & Special Installation',
-    serviceType: 'electrical',
-    startingPrice: 900,
-    priceFormatted: '₹900',
-    unit: 'starting price',
-    description: 'Downrod assembly, blade pitch balance, shackle bolt safety pin locking, and speed regulator test run.',
-    image: '/assets/electrician-service-hd.jpg'
-  },
-  {
-    id: 'elec-exhaust-fan-install',
-    name: 'Exhaust Fan Installation',
-    category: 'Lighting & Special Installation',
-    serviceType: 'electrical',
-    startingPrice: 700,
-    priceFormatted: '₹700',
-    unit: 'starting price',
-    description: 'Wall or window circular opening exhaust fan mounting, vibration-free tightening, and safety grill fitting.',
-    image: '/assets/electrician-service-hd.jpg'
-  },
-  {
-    id: 'elec-fancy-light-install',
-    name: 'Fancy Light Installation',
-    category: 'Lighting & Special Installation',
-    serviceType: 'electrical',
-    startingPrice: 1500,
-    priceFormatted: '₹1,500',
-    unit: 'starting price',
-    description: 'Designer wall sconce, picture light, or bracket light mounting with concealed wiring and level alignment.',
-    image: '/assets/false-ceiling-lighting.jpg'
-  },
-  {
-    id: 'elec-chandelier-install',
-    name: 'Chandelier Installation',
-    category: 'Lighting & Special Installation',
-    serviceType: 'electrical',
-    startingPrice: 4000,
-    priceFormatted: '₹4,000',
-    unit: 'starting price',
-    description: 'Heavy anchor hook installation, crystal/metal frame suspension, multi-bulb wiring, and weight load verification.',
-    image: '/assets/false-ceiling-lighting.jpg'
-  },
-  {
-    id: 'elec-decorative-ceiling-work',
-    name: 'Decorative Ceiling Light Work',
-    category: 'Lighting & Special Installation',
-    serviceType: 'electrical',
-    startingPrice: 2500,
-    priceFormatted: '₹2,500',
-    unit: 'starting price',
-    description: 'Concealed LED strip / COB warm white cove light laying inside POP false ceiling grooves with driver hookup.',
-    image: '/assets/false-ceiling-lighting.jpg'
-  },
-  {
-    id: 'elec-mirror-light-install',
-    name: 'Mirror Light Installation',
-    category: 'Lighting & Special Installation',
-    serviceType: 'electrical',
-    startingPrice: 600,
-    priceFormatted: '₹600',
-    unit: 'starting price',
-    description: 'Bathroom vanity mirror top or backlit LED mirror electrical connection with waterproof junction enclosure.',
-    image: '/assets/false-ceiling-lighting.jpg'
-  },
-  {
-    id: 'elec-conduit-pipe-work',
-    name: 'Conduit Pipe Work',
-    category: 'Wiring & Electrical Services',
-    serviceType: 'electrical',
-    startingPrice: 80,
-    priceFormatted: '₹80',
-    unit: 'Running Ft.',
-    description: 'Wall groove chasing, heavy-duty medium mechanical stress PVC conduit pipe embedding, and GI junction box fixing.',
-    image: '/assets/electrical-earthing-conduit.jpg'
-  },
-  {
-    id: 'elec-cable-laying',
-    name: 'Electrical Cable Laying',
-    category: 'Wiring & Electrical Services',
-    serviceType: 'electrical',
-    startingPrice: 100,
-    priceFormatted: '₹100',
-    unit: 'Running Ft.',
-    description: 'Multi-strand flame-retardant low-smoke (FRLS) copper wire pulling through conduits using nylon fish tape.',
-    image: '/assets/electrical-wiring-hd.jpg'
-  },
-  {
-    id: 'elec-earthing-work',
-    name: 'Earthing Work',
-    category: 'Wiring & Electrical Services',
-    serviceType: 'electrical',
-    startingPrice: 4500,
-    priceFormatted: '₹4,500',
-    unit: 'starting price',
-    description: 'Chemical earthing electrode pit excavation, carbon backfill compound treatment, and copper earth strip bonding to IS 3043.',
-    image: '/assets/electrical-earthing-conduit.jpg'
-  },
-  {
-    id: 'elec-testing-checking',
-    name: 'Electrical Testing & Checking',
-    category: 'Wiring & Electrical Services',
-    serviceType: 'electrical',
-    startingPrice: 3000,
-    priceFormatted: '₹3,000',
-    unit: 'starting price',
-    description: 'Megger insulation resistance testing, loop impedance check, neutral leakage detection, and voltage stability check.',
-    image: '/assets/about-building-hd.jpg'
-  },
-  {
-    id: 'elec-repair-visit',
-    name: 'Electrical Repair Visit',
-    category: 'Wiring & Electrical Services',
-    serviceType: 'electrical',
-    startingPrice: 1200,
-    priceFormatted: '₹1,200',
-    unit: 'starting price',
-    description: 'Certified electrician visit for spot diagnostic troubleshooting of tripping MCBs, sparking switchboards, or short circuits.',
-    image: '/assets/electrician-service-hd.jpg'
-  },
+  }
 ];
 
 export const plumbingServicesList = all77Services.filter((s) => s.serviceType === 'plumbing');
-export const electricalServicesList = all77Services.filter((s) => s.serviceType === 'electrical');

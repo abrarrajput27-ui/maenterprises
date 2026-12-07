@@ -120,23 +120,23 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       name: `${service.title} Rate Card`,
       itemListElement: isPlumbing
         ? plumbingServicesData.map((p, idx) => ({
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: p.title,
-              description: p.desc,
-            },
-            price: p.pricing.starting.replace(/[^0-9]/g, '') || undefined,
-            priceCurrency: 'INR',
-            position: idx + 1,
-          }))
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: p.title,
+            description: p.desc,
+          },
+          price: p.pricing.starting.replace(/[^0-9]/g, '') || undefined,
+          priceCurrency: 'INR',
+          position: idx + 1,
+        }))
         : [
-            {
-              '@type': 'Offer',
-              price: 'Available after site inspection / BOQ',
-              priceCurrency: 'INR',
-            },
-          ],
+          {
+            '@type': 'Offer',
+            price: 'Available after site inspection / BOQ',
+            priceCurrency: 'INR',
+          },
+        ],
     },
   };
 
@@ -337,8 +337,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             service.id === 'flooring' ||
             service.id === 'interior-design' ||
             service.id === 'complete-renovation') && (
-            <Service3DShowcase serviceTitle={service.title} />
-          )}
+              <Service3DShowcase serviceTitle={service.title} />
+            )}
 
           {/* SPECIAL SECTION FOR PLUMBING: MASTER PLUMBING SERVICES */}
           {isPlumbing && (
@@ -444,10 +444,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   <h2 className="text-xl sm:text-2xl font-bold text-white">Transparent 2026 Rate Policy</h2>
                 </div>
                 <Link
-                  href="/electrical"
+                  href="/plumbing"
                   className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shrink-0"
                 >
-                  <span>View All 29 Electrical Rates</span>
+                  <span>View All 48 Plumbing Rates</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

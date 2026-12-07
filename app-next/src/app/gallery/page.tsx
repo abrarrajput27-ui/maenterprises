@@ -14,16 +14,16 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Work Showcase & Standards | Plumbing & Electrical Installations',
+  title: 'Work Showcase & Standards | Plumbing & Civil Installations',
   description:
-    'Explore verified plumbing and certified electrical installation standards executed by MA Enterprises across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
+    'Explore verified plumbing and civil pipeline installation standards executed by MA Enterprises across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
   alternates: {
     canonical: 'https://maenterprises.in/gallery',
   },
   openGraph: {
     title: 'Work Showcase & Standards | MA Enterprises',
     description:
-      'Verified plumbing and electrical craftsmanship standards across Delhi NCR.',
+      'Verified plumbing and civil pipeline craftsmanship standards across Delhi NCR.',
     url: 'https://maenterprises.in/gallery',
     siteName: 'MA Enterprises',
     images: [
@@ -45,7 +45,7 @@ export default function GalleryPage() {
     name: 'MA Enterprises Work Showcase',
     url: 'https://maenterprises.in/gallery',
     description:
-      'Verified technical plumbing and electrical installation standards across Delhi NCR.',
+      'Verified technical plumbing and civil pipeline installation standards across Delhi NCR.',
     publisher: {
       '@type': 'HomeAndConstructionBusiness',
       name: companyConfig.name,
@@ -75,10 +75,10 @@ export default function GalleryPage() {
             <span>Workmanship &amp; Engineering Standards</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Plumbing &amp; Electrical Work Showcase
+            Plumbing &amp; Civil Work Showcase
           </h1>
           <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
-            From concealed CPVC pipeline pressure testing and designer sanitary ware to modular distribution boards and load-balanced electrical circuits across Delhi NCR.
+            From concealed CPVC pipeline pressure testing and designer sanitary ware to sewer lines, drain networks, and RCC chambers across Delhi NCR.
           </p>
         </div>
       </section>
@@ -103,15 +103,11 @@ export default function GalleryPage() {
                 <Wrench className="w-3.5 h-3.5 text-[#1E9BF0]" />
                 <span>NBC 2016 Compliant</span>
               </span>
-              <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-100 flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5 text-amber-600" />
-                <span>IS 732 Earthing</span>
-              </span>
             </div>
           </div>
 
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
-            We do not use stock mockups or make unverified claims. Every plumbing pipeline installed by MA Enterprises undergoes hydrostatic pressure testing before tile concealment. Every electrical circuit is load-checked with phase-segregated MCBs to ensure the safety of your family and appliances.
+            We do not use stock mockups or make unverified claims. Every plumbing pipeline installed by MA Enterprises undergoes hydrostatic pressure testing before tile concealment, ensuring long-term leak-free reliability for your property.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">

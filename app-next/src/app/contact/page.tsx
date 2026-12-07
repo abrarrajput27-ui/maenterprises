@@ -18,14 +18,14 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Book Plumbing & Electrical Inspection in Delhi NCR',
+  title: 'Contact Us | Book Plumbing & Civil Inspection in Delhi NCR',
   description:
-    'Contact MA Enterprises for plumbing and electrical inspection, transparent 2026 pricing, and certified technician dispatch across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
+    'Contact MA Enterprises for plumbing and civil site inspection, transparent 2026 pricing, and certified technician dispatch across Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
   alternates: {
     canonical: 'https://maenterprises.in/contact',
   },
   openGraph: {
-    title: 'Contact MA Enterprises | Plumbing & Electrical Desk',
+    title: 'Contact MA Enterprises | Plumbing & Civil Desk',
     description:
       'Book a certified site inspection across Noida, Greater Noida, Ghaziabad, and Delhi NCR with MA Enterprises.',
     url: 'https://maenterprises.in/contact',
@@ -95,7 +95,7 @@ export default function ContactPage() {
             Contact MA Enterprises
           </h1>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
-            Need a professional plumber, certified electrician, or an on-site inspection visit? Connect directly with our team in Begampur (Greater Noida) and Masuri (Ghaziabad).
+            Need a professional plumber, civil pipeline team, or an on-site inspection visit? Connect directly with our team in Begampur (Greater Noida) and Masuri (Ghaziabad).
           </p>
         </div>
       </section>
@@ -148,7 +148,7 @@ export default function ContactPage() {
                     Chat on WhatsApp (8800984286)
                   </span>
                   <span className="text-[11px] text-slate-500 block mt-0.5">
-                    Share photos of leakage, electrical boards &amp; site location
+                    Share photos of leakage, pipelines &amp; site location
                   </span>
                 </div>
               </a>
@@ -193,7 +193,7 @@ export default function ContactPage() {
               <span>Delhi NCR Regional Service Hubs</span>
             </h3>
             <p className="text-xs text-slate-600">
-              We deploy certified plumbing and electrical technicians across all major corridors:
+              We deploy certified plumbing and civil technicians across all major corridors:
             </p>
             <div className="grid grid-cols-2 gap-2 pt-1">
               {locationsData.map((loc) => (

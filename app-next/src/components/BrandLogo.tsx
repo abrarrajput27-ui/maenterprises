@@ -97,13 +97,6 @@ export default function BrandLogo({ className = 'h-10 sm:h-12 lg:h-13 w-auto', v
           d="M29 42.5 C26 46.5 24 49 24 51.5 C24 54.5 26.2 56.5 29 56.5 C31.8 56.5 34 54.5 34 51.5 C34 49 32 46.5 29 42.5 Z"
           fill="url(#navCyanGrad)"
         />
-
-        {/* Electrical Zap / Spark (Electrical Service) */}
-        <path
-          d="M43 8 L46 14 H43 L45 19 L40 13 H43 Z"
-          fill="url(#navGoldGrad)"
-          filter="url(#navGoldGlow)"
-        />
       </g>
 
       {/* 2. CUSTOM DESIGNED 'MA ENTERPRISES' TYPOGRAPHY */}
@@ -177,13 +170,13 @@ export default function BrandLogo({ className = 'h-10 sm:h-12 lg:h-13 w-auto', v
             fill="#38BDF8"
             letterSpacing="1.2"
           >
-            PLUMBING &amp; ELECTRICAL CONTRACTOR
+            PLUMBING &amp; CIVIL CONTRACTOR
           </text>
 
-          <circle cx="292" cy="9.25" r="2" fill="url(#navGoldGrad)" />
+          <circle cx="255" cy="9.25" r="2" fill="url(#navGoldGrad)" />
 
           <text
-            x="300"
+            x="265"
             y="12.5"
             fontFamily="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
             fontSize="9"
@@ -191,7 +184,7 @@ export default function BrandLogo({ className = 'h-10 sm:h-12 lg:h-13 w-auto', v
             fill="url(#navGoldGrad)"
             letterSpacing="1"
           >
-            CIVIL MEP
+            SANITARY &amp; PIPELINE
           </text>
         </g>
       </g>

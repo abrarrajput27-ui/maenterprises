@@ -6,7 +6,7 @@ import { Wrench, Zap, Sparkles, CheckCircle2 } from 'lucide-react';
 
 interface GalleryItem {
   id: number;
-  category: 'plumbing' | 'electrical';
+  category: 'plumbing';
   title: string;
   scope: string;
   image: string;
@@ -61,59 +61,11 @@ const galleryData: GalleryItem[] = [
     scope: '110mm SWR PVC Soil Waste • Acoustic Clamping • Floor Trap Odor Barrier',
     image: '/assets/hd-building-plumbing.jpg',
     tag: 'Shaft Stacks'
-  },
-  {
-    id: 7,
-    category: 'electrical',
-    title: 'Industrial & Apartment Distribution Board (DB)',
-    scope: 'Havells/Legrand MCB Setup • RCCB Protection • Load Balancing to IS 732',
-    image: '/assets/electrical-breaker-box.jpg',
-    tag: 'Distribution Board'
-  },
-  {
-    id: 8,
-    category: 'electrical',
-    title: 'Commercial Panel Dressing & Cable Routing',
-    scope: 'Neat Phase Segregation • Fire-Retardant FRLS Cables • Phase Monitoring',
-    image: '/assets/electrical-panels.jpg',
-    tag: 'Electrical Panels'
-  },
-  {
-    id: 9,
-    category: 'electrical',
-    title: 'Certified Electrician Point Laying & Load Testing',
-    scope: 'Dedicated AC & Geyser Lines • 4.0 sq mm Copper • Polarity Testing',
-    image: '/assets/electrician-service-hd.jpg',
-    tag: 'Point Wiring'
-  },
-  {
-    id: 10,
-    category: 'electrical',
-    title: 'Architectural Cove & Spot LED Lighting',
-    scope: 'POP Ceiling Cove Lighting • Warm White Drivers • Chandelier Weight Anchoring',
-    image: '/assets/false-ceiling-lighting.jpg',
-    tag: 'Ceiling Lighting'
-  },
-  {
-    id: 11,
-    category: 'electrical',
-    title: 'Heavy Conduit & Safety Earthing Systems',
-    scope: 'Chemical Earthing Pit to IS 3043 • Copper Earth Strip • Conduit Embedding',
-    image: '/assets/electrical-earthing-conduit.jpg',
-    tag: 'Earthing & Safety'
-  },
-  {
-    id: 12,
-    category: 'electrical',
-    title: 'Modular Switchboards & Appliance Wiring',
-    scope: 'Modular Plates • Shuttered Sockets • Fan Step Regulators • Indicator Circuits',
-    image: '/assets/electrical-switch-lighting.jpg',
-    tag: 'Modular Switches'
   }
 ];
 
 export default function InspirationGallery() {
-  const [filter, setFilter] = useState<'all' | 'plumbing' | 'electrical'>('all');
+  const [filter, setFilter] = useState<'all' | 'plumbing'>('all');
 
   const filteredItems = filter === 'all'
     ? galleryData
@@ -128,10 +80,10 @@ export default function InspirationGallery() {
             <span>Technical Quality Standards &amp; Workmanship</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Plumbing &amp; Electrical Project Standards
+            Plumbing &amp; Civil Project Standards
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
-            Showcase of genuine plumbing installations and certified electrical setups executed across Noida, Greater Noida, Ghaziabad, and Delhi NCR.
+            Showcase of genuine plumbing installations and pipeline engineering setups executed across Noida, Greater Noida, Ghaziabad, and Delhi NCR.
           </p>
         </div>
 
@@ -157,17 +109,6 @@ export default function InspirationGallery() {
           >
             <Wrench className="w-3 h-3" />
             <span>Plumbing</span>
-          </button>
-          <button
-            onClick={() => setFilter('electrical')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-              filter === 'electrical'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <Zap className="w-3 h-3" />
-            <span>Electrical</span>
           </button>
         </div>
       </div>

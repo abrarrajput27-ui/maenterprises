@@ -92,7 +92,7 @@ export default function EnquiryForm({
         ? 'UPI on Site (GPay / PhonePe / Paytm)'
         : 'Online Payment (Bank Transfer / Planned Gateway)';
 
-    const department = service.toLowerCase().includes('electrical') ? 'Electrical' : 'Plumbing';
+    const department = service.toLowerCase().includes('civil') ? 'Civil & Plumbing' : 'Plumbing';
     const requirement = [
       `Selected Visit Type: ${selectedVisitObj.title}`,
       `Payment Preference: ${paymentLabel}`,
@@ -274,11 +274,11 @@ export default function EnquiryForm({
                 <option value="Plumbing & Sanitary Solutions">
                   Plumbing &amp; Sanitary Solutions (48 Official Rates)
                 </option>
-                <option value="Electrical Contracting & Installations">
-                  Electrical Contracting &amp; Wiring (29 Official Rates)
+                <option value="Civil & Pipeline Contracting">
+                  Civil, Sewer, Drain &amp; Chamber Works
                 </option>
-                <option value="Dual Plumbing + Electrical Services">
-                  Dual: Plumbing + Electrical Full Flat Setup
+                <option value="Complete Flat Plumbing Package">
+                  Complete Flat Plumbing Setup (2 / 3 / 4 BHK)
                 </option>
               </select>
             </div>

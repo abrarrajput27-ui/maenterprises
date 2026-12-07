@@ -26,7 +26,7 @@ export const companyConfig = {
     url: 'https://wa.me/918800984286',
     number: '918800984286',
     display: '8800984286',
-    defaultMessage: 'Hello, I would like to inquire about your professional plumbing or electrical services.'
+    defaultMessage: 'Hello, I would like to inquire about your professional plumbing and civil contracting services.'
   },
   email: {
     official: 'maenterprises01@gmail.com',

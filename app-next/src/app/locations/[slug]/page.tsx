@@ -46,8 +46,8 @@ export async function generateMetadata({ params }: LocationPageProps): Promise<M
     };
   }
 
-  const title = `Plumbing & Electrical Services in ${location.city} | MA Enterprises`;
-  const description = `Professional plumbing engineering, CPVC piping, sanitaryware, and certified electrical contracting in ${location.city} by MA Enterprises. Standardized 2026 rates.`.slice(0, 155);
+  const title = `Plumbing & Civil Services in ${location.city} | MA Enterprises`;
+  const description = `Professional plumbing engineering, CPVC piping, sanitaryware, and civil pipeline contracting in ${location.city} by MA Enterprises. Standardized 2026 rates.`.slice(0, 155);
 
   return {
     title,
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: LocationPageProps): Promise<M
       canonical: `https://maenterprises.in/locations/${location.slug}`,
     },
     openGraph: {
-      title: `Plumbing & Electrical Services in ${location.city} | MA Enterprises`,
+      title: `Plumbing & Civil Services in ${location.city} | MA Enterprises`,
       description,
       url: `https://maenterprises.in/locations/${location.slug}`,
       siteName: 'MA Enterprises',
@@ -189,7 +189,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-              Plumbing &amp; Electrical Services in {location.city}
+              Plumbing &amp; Civil Services in {location.city}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
@@ -300,7 +300,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
                   Confirmed 2026 Price Lists
                 </span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-                  Plumbing &amp; Electrical Services in {location.city}
+                  Plumbing &amp; Civil Services in {location.city}
                 </h2>
               </div>
               <div className="flex items-center gap-3">
@@ -309,13 +309,6 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
                   className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1"
                 >
                   <span>48 Plumbing Rates</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  href="/electrical"
-                  className="text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center gap-1"
-                >
-                  <span>29 Electrical Rates</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -340,19 +333,19 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
               </Link>
 
               <Link
-                href="/electrical"
+                href="/#contractor-showcase"
                 className="p-5 rounded-2xl border border-slate-200 hover:border-amber-400 bg-slate-50 hover:bg-white transition-all group"
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
-                    Electrical Contracting &amp; Wiring
+                    Civil, Sewer &amp; Pipeline Works
                   </span>
                   <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
-                    29 Rates
+                    Contractor Rates
                   </span>
                 </div>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  Modular switchboards, distribution boards (DB), MCB installation, heavy appliance wiring (AC, geyser), and lighting.
+                  External sewer lines, drain trenches, brick &amp; RCC inspection chambers, and main water supply pipelines.
                 </p>
               </Link>
             </div>

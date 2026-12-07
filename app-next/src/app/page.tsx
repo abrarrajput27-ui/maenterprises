@@ -40,7 +40,7 @@ import {
 } from 'lucide-react';
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<'all' | 'plumbing' | 'electrical'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'plumbing'>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
@@ -64,7 +64,7 @@ export default function Home() {
     return matchesTab && matchesCategory && matchesSearch;
   });
 
-  // 8 High-Impact Featured Services (4 Plumbing, 4 Electrical)
+  // 4 High-Impact Featured Plumbing Services
   const featuredServices = [
     // Plumbing
     {
@@ -85,7 +85,7 @@ export default function Home() {
       price: '₹3,000',
       unit: 'starting price',
       description: 'Mounting designer wall-hung commode on concealed frame, inlet/outlet gasket fitting & weight testing.',
-      image: '/assets/hd-toilet-flush.jpg'
+      image: '/assets/wall-hung-wc-installation.jpg'
     },
     {
       id: 'plumb-diverter-3in1',
@@ -106,47 +106,6 @@ export default function Home() {
       unit: 'starting price',
       description: 'Turnkey 2 BHK flat plumbing: 2 bathrooms, 1 kitchen, balcony washing points, main header, and testing.',
       image: '/assets/hd-building-plumbing.jpg'
-    },
-    // Electrical
-    {
-      id: 'elec-db-install',
-      name: 'Distribution Board (DB) Installation',
-      category: 'Distribution Board',
-      type: 'electrical' as const,
-      price: '₹4,000',
-      unit: 'starting price',
-      description: '4-way to 12-way double-door DB mounting, neutral busbar grounding, and circuit isolation.',
-      image: '/assets/electrical-panels.jpg'
-    },
-    {
-      id: 'elec-ac-point',
-      name: 'AC Point Installation',
-      category: 'Appliance Wiring',
-      type: 'electrical' as const,
-      price: '₹2,500',
-      unit: 'starting price',
-      description: 'Dedicated 4.0 sq mm copper line wiring, 25A modular starter switch, and direct MCB channel.',
-      image: '/assets/electrical-wiring-hd.jpg'
-    },
-    {
-      id: 'elec-mcb-install',
-      name: 'MCB Installation',
-      category: 'Safety Protection',
-      type: 'electrical' as const,
-      price: '₹500',
-      unit: 'starting price',
-      description: 'Single/Double pole miniature circuit breaker installation on DIN-rail with calibrated overload protection.',
-      image: '/assets/electrical-breaker-box.jpg'
-    },
-    {
-      id: 'elec-chandelier-install',
-      name: 'Chandelier Installation',
-      category: 'Lighting Fixtures',
-      type: 'electrical' as const,
-      price: '₹4,000',
-      unit: 'starting price',
-      description: 'Heavy ceiling anchor mounting, frame suspension, crystal wiring, and weight load verification.',
-      image: '/assets/false-ceiling-lighting.jpg'
     }
   ];
 
@@ -156,7 +115,7 @@ export default function Home() {
     name: 'MA Enterprises',
     url: 'https://maenterprises.in',
     telephone: companyConfig.phone.primary,
-    description: 'Premier plumbing and certified electrical contracting platform serving Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
+    description: 'Premier plumbing engineering and civil contracting platform serving Noida, Greater Noida, Ghaziabad, and Delhi NCR.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Begampur',
@@ -186,8 +145,8 @@ export default function Home() {
             <div className="text-xs text-slate-200 font-medium">Plumbing Services (2026)</div>
           </div>
           <div className="p-3 border-r border-blue-800/60 last:border-none">
-            <div className="text-2xl sm:text-3xl font-black text-amber-400">29</div>
-            <div className="text-xs text-slate-200 font-medium">Electrical Services (2026)</div>
+            <div className="text-2xl sm:text-3xl font-black text-amber-400">6+</div>
+            <div className="text-xs text-slate-200 font-medium">Civil &amp; Pipeline Works</div>
           </div>
           <div className="p-3 border-r border-blue-800/60 last:border-none">
             <div className="text-2xl sm:text-3xl font-black text-white">8</div>
@@ -290,26 +249,26 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Card 2: Electrical */}
+          {/* Card 2: Civil & Pipeline Contracting */}
           <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md hover:shadow-xl transition-all flex flex-col justify-between group">
             <div className="relative h-52 w-full overflow-hidden bg-slate-900">
               <Image
-                src="/assets/electrical-panels.jpg"
-                alt="Electrical Contracting & Installations"
+                src="/assets/hd-drainage-sewer.jpg"
+                alt="Civil & Pipeline Contracting"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
               <div className="absolute top-4 left-4 p-2.5 rounded-xl bg-white/90 backdrop-blur-md text-amber-600 shadow">
-                <Zap className="w-6 h-6" />
+                <ShieldCheck className="w-6 h-6" />
               </div>
               <div className="absolute top-4 right-4 text-xs font-bold text-white bg-amber-600/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-                29 Services Listed
+                Contractor Rates
               </div>
               <div className="absolute bottom-4 left-4 right-4">
                 <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-amber-300 transition-colors">
-                  Electrical Contracting &amp; Wiring
+                  Civil, Sewer &amp; Pipeline Contracting
                 </h3>
               </div>
             </div>
@@ -317,48 +276,48 @@ export default function Home() {
             <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
               <div>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                  Modular switch fitting, MCB distribution board installation, appliance point laying (AC, geyser), chandelier &amp; panel lighting, and complete flat wiring.
+                  External sewer line laying, drain line networks, RCC and brick inspection chambers, main water pipelines, and turnkey civil plumbing contracts.
                 </p>
 
                 <ul className="text-xs text-slate-700 space-y-2.5 mb-6">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>Point Installation: Light (₹1,500), Fan (₹1,600), AC (₹2,500)</span>
+                    <span>Sewer &amp; Drain Pipe Line: ₹350 – 650 / Meter</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>Modular Switch Fitting (₹150) &amp; Socket Fitting (₹200)</span>
+                    <span>Water Pipeline Work: ₹250 – 450 / Meter</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>Distribution Board (DB) Installation (₹4,000) &amp; Wiring (₹2,500)</span>
+                    <span>Brick Chamber (₹5,000–9,000) &amp; RCC Chamber (₹7,000–12,000)</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Electrical Site Inspection: <strong>₹1,500</strong></span>
+                    <span>Detailed Site Inspection + BOQ: <strong>₹3,500</strong></span>
                   </li>
                 </ul>
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                 <Link
-                  href="/electrical"
+                  href="/#contractor-showcase"
                   className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-600 hover:text-[#0B1F5C] transition-colors"
                 >
-                  <span>View Full 29 Electrical Rates</span>
+                  <span>View Civil Contractor Rates</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
                 <a
                   href={getWhatsAppEnquiryUrl({
-                    department: 'Electrical',
-                    serviceName: 'Electrical Contracting & Wiring'
+                    department: 'Civil & Plumbing Contractor',
+                    serviceName: 'Sewer, Drain & Pipeline Contracting'
                   })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2.5 rounded-xl bg-[#0B1F5C] text-white font-bold text-xs hover:bg-[#1E9BF0] transition-colors shadow-sm"
                 >
-                  Book Electrician
+                  Book Contractor
                 </a>
               </div>
             </div>
@@ -376,7 +335,7 @@ export default function Home() {
                 <span>POPULAR SOLUTIONS</span>
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                Featured Plumbing &amp; Electrical Services
+                Featured Plumbing Services
               </h2>
               <p className="text-xs sm:text-sm text-slate-600">
                 Verified high-demand services backed by official 2026 starting rates, professional photography, and instant WhatsApp booking.
@@ -388,13 +347,7 @@ export default function Home() {
                 href="/plumbing"
                 className="px-4 py-2 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 font-bold text-xs transition-colors"
               >
-                All 48 Plumbing
-              </Link>
-              <Link
-                href="/electrical"
-                className="px-4 py-2 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 font-bold text-xs transition-colors"
-              >
-                All 29 Electrical
+                All 48 Plumbing Services
               </Link>
             </div>
           </div>
@@ -444,7 +397,7 @@ export default function Home() {
 
                     <a
                       href={getWhatsAppEnquiryUrl({
-                        department: svc.type === 'plumbing' ? 'Plumbing' : 'Electrical',
+                        department: 'Plumbing',
                         serviceName: svc.name,
                         price: svc.price
                       })}
@@ -499,7 +452,7 @@ export default function Home() {
                   <span className="w-2.5 h-6 rounded-full bg-[#1E9BF0]" />
                   <span>Our 7 Core Contracting Services</span>
                 </h3>
-                <p className="text-xs text-slate-500">Itemized civil, plumbing and electrical infrastructure services</p>
+                <p className="text-xs text-slate-500">Itemized civil and plumbing infrastructure services</p>
               </div>
               <span className="text-xs font-bold text-sky-600 hidden sm:inline-block">Standardized Indicative Rates</span>
             </div>
@@ -851,7 +804,7 @@ export default function Home() {
                 Select Service or Book Visit
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Choose from our 77 published 2026 price list services or request an on-site inspection visit (Plumbing ₹1,500 / Electrical ₹1,500 / Dual ₹2,500) via WhatsApp or phone.
+                Choose from our 54+ published 2026 price list services or request an on-site inspection visit (Normal ₹1,000 / Plumbing ₹1,500 / Leakage ₹2,000) via WhatsApp or phone.
               </p>
             </div>
 
@@ -864,7 +817,7 @@ export default function Home() {
                 Site Diagnostics &amp; BOQ
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                A certified technician visits your property, evaluates pipeline pressure or electrical load, explains the technical scope, and provides an itemized estimate before work begins.
+                A certified technician visits your property, evaluates pipeline pressure and drainage gradients, explains the technical scope, and provides an itemized estimate before work begins.
               </p>
             </div>
 
@@ -877,7 +830,7 @@ export default function Home() {
                 Execution &amp; Pressure Testing
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Work is performed strictly using certified materials and IS codes. All CPVC pipelines undergo hydrostatic pressure testing; electrical distribution boards are balanced and grounded.
+                Work is performed strictly using certified materials and NBC guidelines. All CPVC pipelines undergo hydrostatic pressure testing and sewer chambers are sealed properly.
               </p>
             </div>
 
@@ -910,7 +863,7 @@ export default function Home() {
               Standardized 2026 Rate Card
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
-              Browse all 77 plumbing and electrical services. Every card features authentic service photography, transparent starting rates, and instant 1-click booking.
+              Browse all {all77Services.length} plumbing and civil services. Every card features authentic service photography, transparent starting rates, and instant 1-click booking.
             </p>
           </div>
 
@@ -932,7 +885,7 @@ export default function Home() {
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
-                  <span>All (77 Items)</span>
+                  <span>All ({all77Services.length} Items)</span>
                 </button>
                 <button
                   onClick={() => {
@@ -946,21 +899,7 @@ export default function Home() {
                   }`}
                 >
                   <Wrench className="w-3.5 h-3.5 text-sky-300" />
-                  <span>Plumbing (48 Items)</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveTab('electrical');
-                    setSelectedCategory('all');
-                  }}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
-                    activeTab === 'electrical'
-                      ? 'bg-amber-600 text-white shadow-md'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-                >
-                  <Zap className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Electrical (29 Items)</span>
+                  <span>Plumbing &amp; Civil ({all77Services.length} Items)</span>
                 </button>
               </div>
 
@@ -971,7 +910,7 @@ export default function Home() {
                   <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                   <input
                     type="text"
-                    placeholder="Search any service, pipe, switch..."
+                    placeholder="Search any service, pipe, tap, chamber..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-10 pr-9 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#1E9BF0] bg-slate-50 focus:bg-white transition-colors"
@@ -1167,7 +1106,7 @@ export default function Home() {
 
                             <a
                               href={getWhatsAppEnquiryUrl({
-                                department: svc.serviceType === 'plumbing' ? 'Plumbing' : 'Electrical',
+                                department: 'Plumbing',
                                 serviceName: svc.name,
                                 price: svc.priceFormatted
                               })}
@@ -1191,7 +1130,7 @@ export default function Home() {
                   </div>
                   <h3 className="text-lg font-bold text-slate-800">No services match your filters</h3>
                   <p className="text-xs text-slate-500 max-w-md mx-auto">
-                    Try searching with another keyword or reset the category filters to browse all 77 plumbing and electrical items.
+                    Try searching with another keyword or reset the category filters to browse all {all77Services.length} plumbing and civil items.
                   </p>
                   <button
                     onClick={() => {
@@ -1277,7 +1216,7 @@ export default function Home() {
                             </a>
                             <a
                               href={getWhatsAppEnquiryUrl({
-                                department: svc.serviceType === 'plumbing' ? 'Plumbing' : 'Electrical',
+                                department: 'Plumbing',
                                 serviceName: svc.name,
                                 price: svc.priceFormatted
                               })}
@@ -1406,7 +1345,7 @@ export default function Home() {
             <strong>Separate Inspection Charge Policy:</strong> Site inspection charges are independent assessment fees covering professional engineer travel, physical assessment, and diagnostic testing. <strong>Site inspection charges remain separate from work charges and are not automatically deducted from the final repair bill.</strong>
           </p>
           <p>
-            <strong>Emergency Breakdown Visit (₹3,000):</strong> This is a paid priority emergency dispatch for urgent water pipe bursts or electrical failure. It does not imply 24/7 round-the-clock availability or a 30-minute arrival guarantee; dispatch depends on technician availability.
+            <strong>Emergency Breakdown Visit (₹3,000):</strong> This is a paid priority emergency dispatch for urgent water pipe bursts or severe plumbing failures. It does not imply 24/7 round-the-clock availability or a 30-minute arrival guarantee; dispatch depends on technician availability.
           </p>
           <p>
             <strong>Outstation Visit:</strong> Starting from ₹5,000 based on travel distance and duration outside standard Noida, Greater Noida, Ghaziabad, and Delhi NCR zones.
@@ -1426,7 +1365,7 @@ export default function Home() {
               Why Homeowners &amp; Businesses Trust Us
             </h2>
             <p className="text-sm text-slate-600">
-              Honest pricing, certified standards, and zero guesswork. Here is what sets our plumbing and electrical services apart.
+              Honest pricing, certified standards, and zero guesswork. Here is what sets our plumbing and civil services apart.
             </p>
           </div>
 
@@ -1437,7 +1376,7 @@ export default function Home() {
               </div>
               <h3 className="font-bold text-base text-slate-900">Standardized 2026 Price List</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Every one of our 48 plumbing and 29 electrical services has fixed starting rates. You get an itemized scope quotation before work starts with no surprise billing.
+                Every one of our {all77Services.length} plumbing and civil services has fixed starting rates. You get an itemized scope quotation before work starts with no surprise billing.
               </p>
             </div>
 
@@ -1447,7 +1386,7 @@ export default function Home() {
               </div>
               <h3 className="font-bold text-base text-slate-900">Pressure-Tested Engineering</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                All CPVC water supply pipelines undergo hydrostatic pressure testing before concealment. Electrical lines are balanced and grounded to IS 732 safety codes.
+                All CPVC water supply pipelines undergo hydrostatic pressure testing before concealment, ensuring zero-leak performance and long-term durability.
               </p>
             </div>
 

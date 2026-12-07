@@ -6,8 +6,8 @@ export const locationsData: LocationHub[] = [
     city: 'Noida',
     state: 'Uttar Pradesh',
     region: 'Delhi NCR',
-    headline: 'Certified Plumbing & Electrical Services in Noida',
-    description: 'Delivering professional plumbing engineering, concealed CPVC water lines, sanitary fittings, electrical contracting, distribution board (DB) setup, and prompt inspection visits across Noida sectors and the Noida-Greater Noida Expressway corridor.',
+    headline: 'Certified Plumbing & Civil Services in Noida',
+    description: 'Delivering professional plumbing engineering, concealed CPVC water lines, sanitary fittings, pipeline networks, and prompt inspection visits across Noida sectors and the Noida-Greater Noida Expressway corridor.',
     featuredAreas: [
       'Noida Expressway Sectors (128, 137, 143, 150)',
       'Central Noida (Sectors 50, 62, 75, 76, 78)',
@@ -17,14 +17,14 @@ export const locationsData: LocationHub[] = [
     serviceCoverageHighlights: [
       'Concealed CPVC Hot & Cold Water Piping with Pressure Testing',
       'Wall-Hung Commode, Diverter & Sanitaryware Installation',
-      'Complete Flat Plumbing & Electrical Packages (2, 3 & 4 BHK)',
-      'Modular Switchboard Wiring & MCB Distribution Board (DB) Balancing',
-      'Heavy Appliance Wiring for AC, Geyser & Kitchen Appliances'
+      'Complete Flat Plumbing Packages (2, 3 & 4 BHK)',
+      'Overhead Tank, Booster Pump & Sump Drainage Automation',
+      'Sewer Line, Drain Line, Brick & RCC Chamber Construction'
     ],
     faqs: [
       {
         question: 'Do you work in high-rise residential societies across Noida?',
-        answer: 'Yes, our plumbing and electrical technicians are experienced with society gate passes, noise hour restrictions, and service lift guidelines across Noida high-rise townships.'
+        answer: 'Yes, our plumbing and civil technicians are experienced with society gate passes, noise hour restrictions, and service lift guidelines across Noida high-rise townships.'
       },
       {
         question: 'How quickly can a technician visit my site in Noida for an inspection?',
@@ -37,8 +37,8 @@ export const locationsData: LocationHub[] = [
     city: 'Greater Noida',
     state: 'Uttar Pradesh',
     region: 'Delhi NCR',
-    headline: 'Certified Plumbing & Electrical Services in Greater Noida',
-    description: 'Headquartered in Begampur (Greater Noida), MA Enterprises is the trusted regional expert for residential and commercial plumbing, CPVC water supply networks, drainage systems, certified electrical wiring, and emergency breakdown visits across Greater Noida West, Pari Chowk, and Yamuna Expressway enclaves.',
+    headline: 'Certified Plumbing & Civil Services in Greater Noida',
+    description: 'Headquartered in Begampur (Greater Noida), MA Enterprises is the trusted regional expert for residential and commercial plumbing, CPVC water supply networks, drainage systems, sewer lines, and emergency breakdown visits across Greater Noida West, Pari Chowk, and Yamuna Expressway enclaves.',
     featuredAreas: [
       'Noida Extension / Greater Noida West (Sector 1, 4, 16, Gaur City)',
       'Pari Chowk & Alpha / Beta / Gamma / Delta Sectors',
@@ -49,8 +49,8 @@ export const locationsData: LocationHub[] = [
     serviceCoverageHighlights: [
       'Local Operations Hub in Begampur for Rapid Technician Dispatch',
       'Water Storage Tank Connection, Booster Pump & Sump Drainage Automation',
-      'High-Rise Apartment & Villa Concealed Piping & Rewiring',
-      'Chemical Earthing Pits & Dedicated Electrical Safety Circuits',
+      'High-Rise Apartment & Villa Concealed CPVC Piping Networks',
+      'Hydrostatic Pressure Testing & Leak Detection Systems',
       'Complete Sanitary Fitting: Western WC, Basins & Shower Diverters'
     ],
     faqs: [
@@ -59,8 +59,8 @@ export const locationsData: LocationHub[] = [
         answer: 'Our main operations and supervisory hub is located in Begampur, Greater Noida, enabling rapid deployment across all Greater Noida and Noida sectors.'
       },
       {
-        question: 'Do you manage complete plumbing and electrical packages for new villas and flats in Greater Noida?',
-        answer: 'Yes, we provide end-to-end plumbing and electrical contracting for 2/3/4 BHK flats and villas based on our official 2026 standardized price lists.'
+        question: 'Do you manage complete plumbing packages for new villas and flats in Greater Noida?',
+        answer: 'Yes, we provide end-to-end plumbing and civil contracting for 2/3/4 BHK flats and villas based on our official 2026 standardized price list.'
       }
     ]
   },
@@ -69,8 +69,8 @@ export const locationsData: LocationHub[] = [
     city: 'Ghaziabad',
     state: 'Uttar Pradesh',
     region: 'Delhi NCR',
-    headline: 'Plumbing Repair & Electrical Contracting in Ghaziabad',
-    description: 'Specializing in precision plumbing repairs, concealed pipe leak diagnostics, bathroom sanitary installations, electrical point laying, and distribution board wiring across Indirapuram, Vaishali, Vasundhara, and Raj Nagar Extension, supported by our Masuri operations hub.',
+    headline: 'Plumbing Repair & Civil Contracting in Ghaziabad',
+    description: 'Specializing in precision plumbing repairs, concealed pipe leak diagnostics, bathroom sanitary installations, sewer lines, and RCC/brick chambers across Indirapuram, Vaishali, Vasundhara, and Raj Nagar Extension, supported by our Masuri operations hub.',
     featuredAreas: [
       'Indirapuram (Ahinsa Khand, Vaibhav Khand, Niti Khand)',
       'Vaishali & Vasundhara',
@@ -82,8 +82,8 @@ export const locationsData: LocationHub[] = [
       'Dedicated Workshop & Operations Hub in Masuri, Ghaziabad',
       'Concealed Leakage Diagnostics & Non-Destructive Joint Repairs',
       'CPVC SDR 11 Piping Engineered for High TDS & Hard Water Durability',
-      'Modular Switch Replacement, Point Laying & Lighting Fixtures',
-      'Paid Emergency Breakdown Visits (₹3,000) for Pipe Bursts & Power Faults'
+      'Bathroom Sanitary Installations, Diverters & Tank Connections',
+      'Paid Emergency Breakdown Visits (₹3,000) for Critical Pipe Bursts'
     ],
     faqs: [
       {
@@ -105,24 +105,24 @@ export const locationsData: LocationHub[] = [
     city: 'Delhi',
     state: 'Delhi (NCT)',
     region: 'Delhi NCR',
-    headline: 'Certified Plumbing & Electrical Solutions in Delhi NCR',
-    description: 'Providing certified plumbing installations, sanitaryware overhauls, diagnostic leakage testing, high-load electrical cabling, MCB distribution board installation, and complete flat MEP packages across East Delhi, South Delhi, and Central NCR corridors.',
+    headline: 'Certified Plumbing & Civil Solutions in Delhi NCR',
+    description: 'Providing certified plumbing installations, sanitaryware overhauls, diagnostic leakage testing, water pipeline networks, sewer lines, and complete flat plumbing packages across East Delhi, South Delhi, and Central NCR corridors.',
     featuredAreas: [
       'East Delhi (Mayur Vihar, Laxmi Nagar, Preet Vihar, IP Extension)',
       'South Delhi (Saket, Greater Kailash, Vasant Kunj, Hauz Khas)',
       'Central Delhi & NCR Border Corridors'
     ],
     serviceCoverageHighlights: [
-      'Complete Apartment Plumbing & Electrical Rewiring Overhauls',
+      'Complete Apartment Plumbing & Pipeline Overhauls',
       'Acoustic SWR PVC Drainage & Rainwater Downspout Lines',
-      'Distribution Board (DB) Upgrades with RCCB Shock Protection',
+      'Booster Pump, Pressure Tank & Sump Automation',
       'Designer Sanitaryware: Jaquar, Kohler, Hindware & Grohe Fitting',
-      'Transparent 2026 Price Lists with Fixed Starting Rates for 77 Services'
+      'Transparent 2026 Price List with Fixed Starting Rates for 48+ Services'
     ],
     faqs: [
       {
-        question: 'Do you handle commercial office plumbing and electrical work in Delhi?',
-        answer: 'Yes, we execute commercial restroom sanitaryware overhauls, electrical distribution panels, pump lines, and lighting circuits.'
+        question: 'Do you handle commercial office plumbing work in Delhi?',
+        answer: 'Yes, we execute commercial restroom sanitaryware overhauls, pump lines, drainage stacks, and pressurized water distribution.'
       },
       {
         question: 'Can you remodel older plumbing lines in South and East Delhi builder floors?',
@@ -130,7 +130,7 @@ export const locationsData: LocationHub[] = [
       },
       {
         question: 'What are the inspection charges for Delhi locations?',
-        answer: 'Our standard Plumbing or Electrical site inspection visit is ₹1,500 across Delhi NCR (₹2,500 for a combined dual inspection). Inspection charges are independent diagnostic fees and remain separate from actual work charges.'
+        answer: 'Our standard Plumbing site inspection visit is ₹1,500 across Delhi NCR (₹1,000 for a normal site visit). Inspection charges are independent diagnostic fees and remain separate from actual work charges.'
       }
     ]
   }
