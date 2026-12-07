@@ -105,7 +105,7 @@ export default function Home() {
       price: '₹45,000',
       unit: 'starting price',
       description: 'Turnkey 2 BHK flat plumbing: 2 bathrooms, 1 kitchen, balcony washing points, main header, and testing.',
-      image: '/assets/hd-building-plumbing.jpg'
+      image: '/assets/complete-2bhk-plumbing-package.jpg'
     }
   ];
 

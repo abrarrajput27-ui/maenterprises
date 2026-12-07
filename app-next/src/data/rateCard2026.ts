@@ -763,7 +763,7 @@ export const all77Services: SingleRateItem[] = [
     priceFormatted: '₹45,000',
     unit: 'starting price',
     description: 'End-to-end 2 BHK flat plumbing: 2 bathrooms, 1 kitchen, balcony washing points, main line header, and pressure testing.',
-    image: '/assets/hd-building-plumbing.jpg'
+    image: '/assets/complete-2bhk-plumbing-package.jpg'
   },
   {
     id: 'plumb-pkg-3bhk',
