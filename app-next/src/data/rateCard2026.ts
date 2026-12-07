@@ -334,7 +334,7 @@ export const all77Services: SingleRateItem[] = [
     priceFormatted: '₹1,800',
     unit: 'starting price',
     description: 'Concealed 3-way diverter valve setup routing flow across overhead shower, hand shower, and bath tub/bucket spout.',
-    image: '/assets/hd-shower-diverter-clean.jpg'
+    image: '/assets/diverter-3in1-installation.jpg'
   },
   {
     id: 'plumb-diverter-4in1',

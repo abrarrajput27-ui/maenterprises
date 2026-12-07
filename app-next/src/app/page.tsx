@@ -95,7 +95,7 @@ export default function Home() {
       price: '₹1,800',
       unit: 'starting price',
       description: 'Concealed 3-way diverter valve body mounting controlling rain shower, hand shower, and spout.',
-      image: '/assets/hd-shower-diverter-clean.jpg'
+      image: '/assets/diverter-3in1-installation.jpg'
     },
     {
       id: 'plumb-pkg-2bhk',
